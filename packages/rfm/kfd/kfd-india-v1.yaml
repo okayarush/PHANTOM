@@ -1,0 +1,134 @@
+version: "1.1.0"
+jurisdiction: "IN"
+reviewed_at: "2026-11-30"
+entries:
+  - attribute_class: name_and_name_variants
+    tier: K0
+    prior_band: very_high
+    evidence_basis: "Frequently present in public social profiles, directories, and domain WHOIS/Git metadata."
+    jurisdiction: IN
+    source_refs:
+      - "https://www.cert-in.org.in/"
+    reviewed_at: "2026-11-29"
+    confidence: 0.9
+    version: "1.0.0"
+  - attribute_class: email_address
+    tier: K1
+    prior_band: high
+    evidence_basis: "Commonly exposed in historical third-party data breaches and public developer commits."
+    jurisdiction: IN
+    source_refs:
+      - "https://haveibeenpwned.com/"
+    reviewed_at: "2026-11-29"
+    confidence: 0.85
+    version: "1.0.0"
+  - attribute_class: father_name
+    tier: K2
+    prior_band: high
+    evidence_basis: "Class-level assumption for number-keyed Indian KYC/telecom dossier exposure reports."
+    jurisdiction: IN
+    source_refs:
+      - "https://dot.gov.in/"
+    reviewed_at: "2026-11-29"
+    confidence: 0.72
+    version: "1.0.0"
+  - attribute_class: dob_or_age_band
+    tier: K2
+    prior_band: high
+    evidence_basis: "Class-level assumption for KYC and public-directory demographic exposure."
+    jurisdiction: IN
+    source_refs:
+      - "https://www.cert-in.org.in/"
+    reviewed_at: "2026-11-29"
+    confidence: 0.75
+    version: "1.0.0"
+  - attribute_class: gender
+    tier: K2
+    prior_band: high
+    evidence_basis: "Class-level demographic prior in number-keyed dossier assumptions."
+    jurisdiction: IN
+    source_refs:
+      - "https://dot.gov.in/"
+    reviewed_at: "2026-11-29"
+    confidence: 0.75
+    version: "1.0.0"
+  - attribute_class: current_or_previous_address
+    tier: K2
+    prior_band: medium
+    evidence_basis: "Class-level assumption for e-commerce, delivery, and KYC address exposure."
+    jurisdiction: IN
+    source_refs:
+      - "https://www.meity.gov.in/"
+    reviewed_at: "2026-11-29"
+    confidence: 0.7
+    version: "1.0.0"
+  - attribute_class: alternate_contact
+    tier: K2
+    prior_band: medium
+    evidence_basis: "Class-level assumption for alternate mobile/email linkage in breached records."
+    jurisdiction: IN
+    source_refs:
+      - "https://www.cert-in.org.in/"
+    reviewed_at: "2026-11-29"
+    confidence: 0.68
+    version: "1.0.0"
+  - attribute_class: telecom_metadata
+    tier: K2
+    prior_band: high
+    evidence_basis: "Operator and telecom circle metadata derivable from public numbering plans and porting databases."
+    jurisdiction: IN
+    source_refs:
+      - "https://trai.gov.in/"
+    reviewed_at: "2026-11-29"
+    confidence: 0.8
+    version: "1.0.0"
+  - attribute_class: government_identifier
+    tier: K2
+    prior_band: medium
+    evidence_basis: "Class-level assumption only; never stores or requests personal identifier values (N2)."
+    jurisdiction: IN
+    source_refs:
+      - "https://uidai.gov.in/"
+    reviewed_at: "2026-11-29"
+    confidence: 0.65
+    version: "1.0.0"
+  - attribute_class: payment_attribute
+    tier: K3
+    prior_band: low
+    evidence_basis: "Requires verification-oracle or card/banking-specific compromise; disabled by default at K2."
+    jurisdiction: IN
+    source_refs:
+      - "https://www.rbi.org.in/"
+    reviewed_at: "2026-11-29"
+    confidence: 0.6
+    version: "1.0.0"
+  - attribute_class: vehicle_no
+    tier: K2
+    prior_band: medium
+    evidence_basis: "Class-level prior for registration metadata exposure."
+    jurisdiction: IN
+    source_refs:
+      - "https://parivahan.gov.in/"
+    reviewed_at: "2026-11-29"
+    confidence: 0.65
+    version: "1.0.0"
+  - attribute_class: public_business_filing_metadata
+    tier: K0
+    prior_band: high
+    evidence_basis: "Director/signatory, GST, and official gazette role metadata are publicly indexed in Indian statutory filings."
+    jurisdiction: IN
+    source_refs:
+      - "https://www.mca.gov.in/"
+    reviewed_at: "2026-11-30"
+    confidence: 0.82
+    version: "1.1.0"
+  - attribute_class: mobile_directory_exposure
+    tier: K0
+    prior_band: medium
+    evidence_basis: "Publicly listed contact numbers in directories, merit lists, or vendor portals."
+    jurisdiction: IN
+    source_refs:
+      - "https://dot.gov.in/"
+    reviewed_at: "2026-11-30"
+    confidence: 0.78
+    version: "1.1.0"

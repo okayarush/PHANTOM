@@ -1,0 +1,28 @@
+{
+  "connectorId": "github_public",
+  "recordedAt": "2026-11-15T09:00:00.000Z",
+  "entries": [
+    {
+      "anchorMatch": "aarav.demo@phantom-test.invalid",
+      "anchorType": "email",
+      "sourceUri": "https://github.com/aarav-demo-invalid/dotfiles/commit/demo1111aaaa",
+      "observedAt": "2026-10-20T11:22:00.000Z",
+      "repository": "aarav-demo-invalid/dotfiles",
+      "authorLogin": "aarav-demo-invalid",
+      "commitMessage": "chore: update gitconfig email for aarav.demo@phantom-test.invalid",
+      "snippet": "Author: Aarav Demo <aarav.demo@phantom-test.invalid> in public repository aarav-demo-invalid/dotfiles.",
+      "hasSecretLikePattern": false
+    },
+    {
+      "anchorMatch": "@aarav-demo-invalid",
+      "anchorType": "handle",
+      "sourceUri": "https://github.com/aarav-demo-invalid/sample-api-client/blob/main/env.example",
+      "observedAt": "2026-11-02T16:45:00.000Z",
+      "repository": "aarav-demo-invalid/sample-api-client",
+      "authorLogin": "aarav-demo-invalid",
+      "commitMessage": "docs: add sample config with api_key=demo_placeholder_key_9999",
+      "snippet": "Public config file in aarav-demo-invalid/sample-api-client contained a secret-like assignment pattern (flagged and stripped).",
+      "hasSecretLikePattern": true
+    }
+  ]
+}

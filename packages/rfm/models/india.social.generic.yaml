@@ -1,0 +1,33 @@
+model_id: india.social.generic
+version: 1.0.0
+provider_class: social_professional
+status: published
+jurisdiction: IN
+last_verified_at: "2026-11-29"
+review_owner: security-review
+confidence: 0.74
+criticality_class: social
+source_refs:
+  - source_id: cert-in-social-media-advisory
+    url: "https://www.cert-in.org.in/"
+    accessed_at: "2026-11-29"
+    notes: "CERT-In public guidance on securing social and professional accounts."
+routes:
+  - route_id: recovery-channel-and-profile-route
+    description: "Generic social/professional account recovery condition set combining profile knowledge and registered recovery channel."
+    conditions:
+      - condition_id: profile_identity_knowledge
+        factor_type: knowledge
+        attribute_class: name_and_name_variants
+        required: true
+        evidence_policy: public_or_breach_evidence
+        confidence: 0.8
+        notes: "Public handle or profile name knowledge."
+      - condition_id: registered_recovery_channel
+        factor_type: possession
+        attribute_class: registered_mobile_control
+        required: true
+        independence_group: mobile_sim_channel
+        evidence_policy: user_declared_dependency
+        confidence: 0.75
+        notes: "Possession of registered mobile or email recovery channel."

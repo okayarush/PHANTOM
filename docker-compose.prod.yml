@@ -1,0 +1,94 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    mem_limit: 512m
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-phantom}
+      POSTGRES_USER: ${POSTGRES_USER:-phantom_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+      PHANTOM_APP_DB_PASSWORD: ${PHANTOM_APP_DB_PASSWORD:?PHANTOM_APP_DB_PASSWORD is required}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./docker/postgres-init:/docker-entrypoint-initdb.d:ro
+    networks:
+      - phantom_internal
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-phantom_admin} -d ${POSTGRES_DB:-phantom}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    restart: unless-stopped
+    mem_limit: 512m
+    environment:
+      NODE_ENV: ${API_NODE_ENV:-production}
+      HOST: 0.0.0.0
+      PORT: 4000
+      DATABASE_URL: postgres://${PHANTOM_APP_DB_USER:-phantom_app}:${PHANTOM_APP_DB_PASSWORD:?PHANTOM_APP_DB_PASSWORD is required}@postgres:5432/${POSTGRES_DB:-phantom}
+      PHANTOM_COOKIE_SECRET: ${PHANTOM_COOKIE_SECRET:?PHANTOM_COOKIE_SECRET is required}
+      PHANTOM_ENVELOPE_KEY_HEX: ${PHANTOM_ENVELOPE_KEY_HEX:?PHANTOM_ENVELOPE_KEY_HEX is required}
+      PHANTOM_HMAC_KEY_HEX: ${PHANTOM_HMAC_KEY_HEX:?PHANTOM_HMAC_KEY_HEX is required}
+      PHANTOM_DEMO_OTP_STUB: ${PHANTOM_DEMO_OTP_STUB:-false}
+      PHANTOM_LLM_ENABLED: ${PHANTOM_LLM_ENABLED:-false}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - phantom_internal
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"fetch('http://127.0.0.1:4000/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\""]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    command: ["node", "--import", "tsx/esm", "apps/workers/src/daemon.ts"]
+    restart: unless-stopped
+    mem_limit: 512m
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgres://${PHANTOM_APP_DB_USER:-phantom_app}:${PHANTOM_APP_DB_PASSWORD:?PHANTOM_APP_DB_PASSWORD is required}@postgres:5432/${POSTGRES_DB:-phantom}
+      PHANTOM_ENVELOPE_KEY_HEX: ${PHANTOM_ENVELOPE_KEY_HEX:?PHANTOM_ENVELOPE_KEY_HEX is required}
+      PHANTOM_HMAC_KEY_HEX: ${PHANTOM_HMAC_KEY_HEX:?PHANTOM_HMAC_KEY_HEX is required}
+      PHANTOM_WORKER_POLL_MS: ${PHANTOM_WORKER_POLL_MS:-1000}
+      PHANTOM_WORKER_BATCH_SIZE: ${PHANTOM_WORKER_BATCH_SIZE:-10}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - phantom_internal
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    restart: unless-stopped
+    mem_limit: 128m
+    ports:
+      - "80:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    networks:
+      - phantom_internal
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:80/health >/dev/null 2>&1 || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+networks:
+  phantom_internal:
+    driver: bridge
+
+volumes:
+  postgres_data:

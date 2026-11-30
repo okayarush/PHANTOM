@@ -1,0 +1,52 @@
+model_id: india.payments.upi.generic
+version: 1.0.0
+provider_class: payments_upi
+status: published
+jurisdiction: IN
+last_verified_at: "2026-11-29"
+review_owner: security-review
+confidence: 0.82
+criticality_class: payments
+source_refs:
+  - source_id: npci-upi-guidelines
+    url: "https://www.npci.org.in/what-we-do/upi/product-overview"
+    accessed_at: "2026-11-29"
+    notes: "NPCI UPI public overview documenting device-binding and SIM-binding architecture."
+  - source_id: rbi-digital-payment-security
+    url: "https://www.rbi.org.in/"
+    accessed_at: "2026-11-29"
+    notes: "RBI master directions on digital payment security controls."
+routes:
+  - route_id: sim-and-device-binding-route
+    description: "Generic UPI app re-registration condition set requiring SIM possession, device binding, and payment credential verification."
+    conditions:
+      - condition_id: sim_sms_binding
+        factor_type: possession
+        attribute_class: registered_mobile_control
+        required: true
+        independence_group: mobile_sim_channel
+        evidence_policy: public_documentation
+        confidence: 0.85
+        notes: "Outbound SMS verification from the bank-registered mobile SIM."
+      - condition_id: registered_device_binding
+        factor_type: possession
+        attribute_class: registered_device_binding
+        required: true
+        independence_group: mobile_device_hardware
+        evidence_policy: public_documentation
+        confidence: 0.8
+        notes: "App-level device binding and hardware keystore state."
+      - condition_id: payment_credential_knowledge
+        factor_type: knowledge
+        attribute_class: payment_attribute
+        required: true
+        evidence_policy: dossier_or_breach_assumption
+        confidence: 0.78
+        notes: "Debit card or Aadhaar-based UPI PIN setup knowledge attribute class."
+      - condition_id: npci_cooling_limit_policy
+        factor_type: policy
+        attribute_class: documented_cooling_or_review
+        required: true
+        evidence_policy: public_documentation
+        confidence: 0.82
+        notes: "NPCI 24-hour transaction cap policy after new device registration."

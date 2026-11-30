@@ -1,0 +1,60 @@
+{
+  "connectorId": "official_india_advisories",
+  "recordedAt": "2026-11-20T10:10:00.000Z",
+  "advisories": [
+    {
+      "agency": "CERT-In",
+      "advisoryId": "CIAD-2026-0041",
+      "title": "Advisory on SIM-Swap and Telecom Account Takeover Phishing Campaigns",
+      "sourceUri": "https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES01&VLCODE=CIAD-2026-0041",
+      "publishedAt": "2026-11-10T06:00:00.000Z",
+      "threatFamily": "telecom_number_control",
+      "summary": "Official CERT-In advisory metadata highlighting SIM-swap social engineering and telecom port-out controls."
+    },
+    {
+      "agency": "I4C/NCRP",
+      "advisoryId": "I4C-2026-112",
+      "title": "National Cybercrime Reporting Portal Alert on Digital Arrest & Impersonation Scams",
+      "sourceUri": "https://cybercrime.gov.in/Webform/Crime_NodalGrivanceList.aspx",
+      "publishedAt": "2026-11-12T08:00:00.000Z",
+      "threatFamily": "social_engineering_coercion",
+      "summary": "Official I4C/NCRP advisory metadata on authority-impersonation coercion and 1930 rapid reporting."
+    },
+    {
+      "agency": "RBI",
+      "advisoryId": "RBI-2026-UPI-09",
+      "title": "RBI Consumer Caution on UPI Collect-Request & Screen-Sharing Fraud",
+      "sourceUri": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx",
+      "publishedAt": "2026-11-05T09:00:00.000Z",
+      "threatFamily": "digital_payment_manipulation",
+      "summary": "Official RBI consumer advisory metadata on unauthorised UPI collect approvals and remote-access apps."
+    },
+    {
+      "agency": "NPCI",
+      "advisoryId": "NPCI-2026-04",
+      "title": "NPCI UPI Safety Guidelines on PIN Confidentiality and Verified Merchant Handles",
+      "sourceUri": "https://www.npci.org.in/what-we-do/upi/product-overview",
+      "publishedAt": "2026-10-28T10:00:00.000Z",
+      "threatFamily": "digital_payment_manipulation",
+      "summary": "Official NPCI advisory metadata covering UPI PIN hygiene and handle verification."
+    },
+    {
+      "agency": "UIDAI",
+      "advisoryId": "UIDAI-2026-BIO-02",
+      "title": "UIDAI Advisory on Biometric Lock and Masked Aadhaar Usage",
+      "sourceUri": "https://uidai.gov.in/en/my-aadhaar/about-your-aadhaar/aadhaar-lock-unlock.html",
+      "publishedAt": "2026-11-02T07:30:00.000Z",
+      "threatFamily": "identity_kyc_misuse",
+      "summary": "Official UIDAI advisory metadata recommending biometric locking and masked Aadhaar for routine KYC."
+    },
+    {
+      "agency": "DoT/Sanchar Saathi",
+      "advisoryId": "DOT-TAFCOP-2026-07",
+      "title": "DoT Sanchar Saathi / TAFCOP Advisory on Auditing Mobile Connections Issued on Your ID",
+      "sourceUri": "https://sancharsaathi.gov.in/",
+      "publishedAt": "2026-11-14T11:00:00.000Z",
+      "threatFamily": "telecom_number_control",
+      "summary": "Official DoT Sanchar Saathi advisory metadata for periodic TAFCOP mobile connection audits and Chakshu reporting."
+    }
+  ]
+}

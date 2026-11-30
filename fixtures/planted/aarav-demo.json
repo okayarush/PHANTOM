@@ -1,0 +1,111 @@
+{
+  "fixtureId": "aarav_mehta_investigation_v2",
+  "persona": "Aarav Mehta",
+  "domain": "aaravmehta.example",
+  "notice": "Every observation below is an ILLUSTRATIVE planted record for a fictional person. Each one names the real platform it imitates (github.com, linkedin.com, reddit.com, web.archive.org, meetup.com) so the investigation reads realistically, but none of these records was retrieved from those platforms, and no source URI points to a real person's page. Identifiers use RFC 2606 reserved names (.example) so they can never belong to anyone.",
+  "observations": [
+    {
+      "id": "obs_planted_github_commit_01",
+      "sourceClass": "code_repository",
+      "sourceUri": "https://github.com/#illustrative-commit-metadata",
+      "observedAt": "2026-08-14T09:12:00.000Z",
+      "temporalPrecision": "exact",
+      "contentType": "text/plain",
+      "safeToFetchAgain": false,
+      "rawText": "Illustrative record (planted): public commit metadata on github.com for the account @aaravbuilds. The commit author is recorded as \"Aarav Mehta <aarav@aaravmehta.example>\" in a public repository for a UPI expense-splitting side project.",
+      "metadata": {
+        "title": "Public commit author metadata (github.com, illustrative)",
+        "platform": "github.com",
+        "commitEmail": "aarav@aaravmehta.example",
+        "handle": "@aaravbuilds",
+        "matchedAnchorType": "email"
+      }
+    },
+    {
+      "id": "obs_planted_linkedin_profile_02",
+      "sourceClass": "public_profile",
+      "sourceUri": "https://www.linkedin.com/#illustrative-public-profile",
+      "observedAt": "2026-10-02T06:30:00.000Z",
+      "temporalPrecision": "window",
+      "contentType": "text/plain",
+      "safeToFetchAgain": false,
+      "rawText": "Illustrative record (planted): a public professional profile on linkedin.com for \"Aarav Mehta, Product Engineer, Bengaluru\" lists the current employer, links the personal website aaravmehta.example and shows the GitHub account @aaravbuilds in its featured links.",
+      "metadata": {
+        "title": "Public professional profile (linkedin.com, illustrative)",
+        "platform": "linkedin.com",
+        "city": "Bengaluru",
+        "namesakeDecoy": false,
+        "matchedAnchorType": "domain"
+      }
+    },
+    {
+      "id": "obs_planted_reddit_post_03",
+      "sourceClass": "public_forum_post",
+      "sourceUri": "https://www.reddit.com/#illustrative-community-post",
+      "observedAt": "2026-09-21T18:05:00.000Z",
+      "temporalPrecision": "exact",
+      "contentType": "text/plain",
+      "safeToFetchAgain": false,
+      "rawText": "Illustrative record (planted): a public post on reddit.com by u/aaravbuilds in a Bengaluru community asks why a UPI payment from their PhonePe app to their HDFC Bank account has been stuck for two days, and whether to call customer care.",
+      "metadata": {
+        "title": "Public community post (reddit.com, illustrative)",
+        "platform": "reddit.com",
+        "city": "Bengaluru",
+        "namesakeDecoy": false,
+        "matchedAnchorType": "handle"
+      }
+    },
+    {
+      "id": "obs_planted_archive_contact_04",
+      "sourceClass": "web_archive",
+      "sourceUri": "https://web.archive.org/#illustrative-capture",
+      "observedAt": "2025-03-11T07:40:00.000Z",
+      "temporalPrecision": "exact",
+      "contentType": "text/plain",
+      "safeToFetchAgain": false,
+      "rawText": "Illustrative record (planted): an archived March 2025 capture of aaravmehta.example/contact on web.archive.org shows the name Aarav Mehta beside the mobile number +91-90000-00001 and a 'WhatsApp me' link. The live contact page no longer shows the number, but the archived copy remains public.",
+      "metadata": {
+        "title": "Archived contact page (web.archive.org, illustrative)",
+        "platform": "web.archive.org",
+        "domain": "aaravmehta.example",
+        "archiveSource": "wayback",
+        "statusTransition": "removed_from_live_page",
+        "matchedAnchorType": "phone"
+      }
+    },
+    {
+      "id": "obs_planted_meetup_speaker_05",
+      "sourceClass": "public_event_listing",
+      "sourceUri": "https://www.meetup.com/#illustrative-event-page",
+      "observedAt": "2026-07-19T12:00:00.000Z",
+      "temporalPrecision": "window",
+      "contentType": "text/plain",
+      "safeToFetchAgain": false,
+      "rawText": "Illustrative record (planted): a public event page on meetup.com for a Bengaluru fintech developers' evening lists the speaker \"Aarav Mehta (@aaravbuilds), Product Engineer\" with a talk on building UPI integrations.",
+      "metadata": {
+        "title": "Public event speaker listing (meetup.com, illustrative)",
+        "platform": "meetup.com",
+        "city": "Bengaluru",
+        "namesakeDecoy": false,
+        "matchedAnchorType": "handle"
+      }
+    },
+    {
+      "id": "obs_planted_namesake_pune_06",
+      "sourceClass": "public_directory",
+      "sourceUri": "https://www.justdial.com/#illustrative-directory-listing",
+      "observedAt": "2026-05-30T10:00:00.000Z",
+      "temporalPrecision": "window",
+      "contentType": "text/plain",
+      "safeToFetchAgain": false,
+      "rawText": "Illustrative record (planted): a public business directory listing on justdial.com for an \"Aarav Mehta\", logistics consultant in Pune, with a different contact email and no link to any of your identifiers. Included to show how PHANTOM handles namesakes.",
+      "metadata": {
+        "title": "Business directory listing for a namesake (justdial.com, illustrative)",
+        "platform": "justdial.com",
+        "city": "Pune",
+        "namesakeDecoy": true,
+        "matchedAnchorType": "email"
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "@phantom/workers",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "start": "node --import tsx/esm src/daemon.ts"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "@phantom/observability",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@phantom/domain": "*",
+    "pino": "^9.6.0"
+  }
+}

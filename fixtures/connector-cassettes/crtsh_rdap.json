@@ -1,0 +1,33 @@
+{
+  "connectorId": "crtsh_rdap",
+  "recordedAt": "2026-11-15T09:05:00.000Z",
+  "certificates": [
+    {
+      "domain": "aarav-demo.invalid",
+      "commonName": "www.aarav-demo.invalid",
+      "issuerName": "Demo Test CA R3",
+      "notBefore": "2026-09-01T00:00:00.000Z",
+      "notAfter": "2026-11-30T23:59:59.000Z",
+      "crtShId": 9000001,
+      "lookalikeCandidate": false
+    },
+    {
+      "domain": "aarav-demo.invalid",
+      "commonName": "aarav-demo-login.invalid",
+      "issuerName": "Demo Test CA R3",
+      "notBefore": "2026-11-10T00:00:00.000Z",
+      "notAfter": "2027-02-08T23:59:59.000Z",
+      "crtShId": 9000002,
+      "lookalikeCandidate": true
+    }
+  ],
+  "rdap": [
+    {
+      "domain": "aarav-demo.invalid",
+      "rdapUri": "https://rdap.org/domain/aarav-demo.invalid",
+      "registrar": "Demo Registrar (Test)",
+      "status": ["client transfer prohibited"],
+      "registeredAt": "2024-03-15T00:00:00.000Z"
+    }
+  ]
+}

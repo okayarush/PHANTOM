@@ -1,0 +1,33 @@
+model_id: india.messaging.generic
+version: 1.0.0
+provider_class: messaging_app
+status: published
+jurisdiction: IN
+last_verified_at: "2026-11-29"
+review_owner: security-review
+confidence: 0.85
+criticality_class: messaging
+source_refs:
+  - source_id: whatsapp-two-step-verification
+    url: "https://faq.whatsapp.com/1290418258086051"
+    accessed_at: "2026-11-29"
+    notes: "Public documentation on SMS registration and optional two-step verification PIN."
+routes:
+  - route_id: sms-otp-registration-route
+    description: "Generic messaging app account registration condition set using mobile number SMS/voice OTP."
+    conditions:
+      - condition_id: registered_mobile_otp
+        factor_type: possession
+        attribute_class: registered_mobile_control
+        required: true
+        independence_group: mobile_sim_channel
+        evidence_policy: user_declared_dependency
+        confidence: 0.88
+        notes: "Control of the registered mobile number receiving SMS or voice OTP."
+      - condition_id: optional_two_step_pin_knowledge
+        factor_type: knowledge
+        attribute_class: user_configured_pin_or_passphrase
+        required: false
+        evidence_policy: user_attested_defence
+        confidence: 0.8
+        notes: "Optional two-step verification PIN when enabled by user."

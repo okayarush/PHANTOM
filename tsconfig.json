@@ -1,0 +1,40 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "baseUrl": ".",
+    "paths": {
+      "@phantom/domain": ["packages/domain/src/index.ts"],
+      "@phantom/db": ["packages/db/src/index.ts"],
+      "@phantom/privacy": ["packages/privacy/src/index.ts"],
+      "@phantom/evidence": ["packages/evidence/src/index.ts"],
+      "@phantom/safety": ["packages/safety/src/index.ts"],
+      "@phantom/connectors": ["packages/connectors/src/index.ts"],
+      "@phantom/resolution": ["packages/resolution/src/index.ts"],
+      "@phantom/graph": ["packages/graph/src/index.ts"],
+      "@phantom/rfm": ["packages/rfm/src/index.ts"],
+      "@phantom/ala": ["packages/ala/src/index.ts"],
+      "@phantom/controls": ["packages/controls/src/index.ts"],
+      "@phantom/incident-signals": ["packages/incident-signals/src/index.ts"],
+      "@phantom/threat-scenarios": ["packages/threat-scenarios/src/index.ts"],
+      "@phantom/recommendations": ["packages/recommendations/src/index.ts"],
+      "@phantom/observability": ["packages/observability/src/index.ts"],
+      "@phantom/integrations": ["packages/integrations/src/index.ts"],
+      "@phantom/synthesis": ["packages/synthesis/src/index.ts"],
+      "@phantom/workers": ["apps/workers/src/index.ts"],
+      "@phantom/api": ["apps/api/src/index.ts"]
+    }
+  },
+  "include": [
+    "apps/**/*.ts",
+    "packages/**/*.ts",
+    "scripts/**/*.ts",
+    "tests/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "infrastructure/cdk.out",
+    "apps/web"
+  ]
+}

@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck workspace
+        run: npm run typecheck
+
+      - name: Run tests
+        run: npm test
+
+      - name: Verify privacy invariants (N2, N10, N16)
+        run: npm run verify:privacy
+
+      - name: Verify release gates (N1, N6, YAML models)
+        run: npm run verify:release
+
+      - name: Typecheck AWS CDK infrastructure
+        run: cd infrastructure && npx tsc --noEmit

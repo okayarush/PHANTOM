@@ -1,0 +1,34 @@
+{
+  "connectorId": "dns_security_posture",
+  "recordedAt": "2026-11-20T10:00:00.000Z",
+  "domains": [
+    {
+      "domain": "aarav-demo.invalid",
+      "dohSource": "https://dns.google/resolve?name=aarav-demo.invalid&type=TXT",
+      "spfPresent": true,
+      "spfPolicy": "v=spf1 include:_spf.phantom-test.invalid ~all",
+      "dmarcPresent": true,
+      "dmarcPolicy": "v=DMARC1; p=quarantine; rua=mailto:dmarc@aarav-demo.invalid",
+      "caaPresent": false,
+      "mxHosts": [
+        "mx1.phantom-test.invalid"
+      ],
+      "lookalikeSubdomains": [
+        "login.aarav-demo.invalid"
+      ]
+    },
+    {
+      "domain": "aaravmehta.example",
+      "dohSource": "https://dns.google/resolve?name=_dmarc.aaravmehta.example&type=TXT",
+      "spfPresent": true,
+      "spfPolicy": "v=spf1 include:_spf.mail.example ~all",
+      "dmarcPresent": false,
+      "dmarcPolicy": "",
+      "caaPresent": false,
+      "mxHosts": [
+        "mx.mail.example"
+      ],
+      "lookalikeSubdomains": []
+    }
+  ]
+}

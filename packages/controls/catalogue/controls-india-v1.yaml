@@ -1,0 +1,651 @@
+catalogue_version: "1.0.0"
+jurisdiction: "IN"
+reviewed_at: "2026-11-30"
+reviewer_role: "security_reviewer"
+controls:
+  - control_key: review_sanchar_saathi_tafcop_connections
+    version: "1.0.0"
+    title: "Review active mobile connections via DoT Sanchar Saathi (TAFCOP)"
+    category: detective
+    objective: "Identify whether any unrecognised mobile numbers are registered against your identity."
+    steps_summary: >-
+      Visit the official Department of Telecommunications Sanchar Saathi portal directly,
+      use the Know Your Mobile Connections (TAFCOP) service, and report any unrecognised
+      numbers through the official portal. PHANTOM never queries TAFCOP or submits reports on your behalf.
+    affected_account_classes:
+      - telecom_mobile
+      - primary_email
+      - payments_upi
+      - banking_access
+    affected_dependency_types:
+      - OTP
+      - recovery-channel
+    effort_band: low
+    reversibility: reversible
+    user_inconvenience: low
+    verification_level_available: V1
+    official_source_refs:
+      - https://www.eservices.dot.gov.in/service-list
+      - https://cybercrime.gov.in/webform/crimecatdes.aspx
+    reviewed_at: "2026-11-30"
+    reviewer_role: security_reviewer
+    uncertainty_note: >-
+      User attestation (V1) records that you performed the check; PHANTOM has no live
+      telecom operator or DoT API integration to independently verify mobile connections.
+    model_effect:
+      type: strengthen_detective_posture
+      target_dependency_type: OTP
+      barrier_delta: 0
+
+  - control_key: report_suspected_fraud_communication_chakshu
+    version: "1.0.0"
+    title: "Report suspected fraud call/SMS via Sanchar Saathi Chakshu"
+    category: responsive
+    objective: "Report suspected fraudulent calls, SMS, or messaging communications to DoT."
+    steps_summary: >-
+      Use the official Sanchar Saathi Chakshu facility to report suspected fraud communications.
+      Do not upload raw OTPs, PINs, or identity numbers into PHANTOM.
+    affected_account_classes:
+      - telecom_mobile
+      - messaging_app
+    effort_band: low
+    reversibility: reversible
+    user_inconvenience: low
+    verification_level_available: V1
+    official_source_refs:
+      - https://www.eservices.dot.gov.in/service-list
+    reviewed_at: "2026-11-30"
+    reviewer_role: security_reviewer
+    uncertainty_note: "Reporting is user-performed on the official DoT portal."
+
+  - control_key: block_lost_handset_ceir
+    version: "1.0.0"
+    title: "Block lost or stolen handset via DoT Sanchar Saathi (CEIR)"
+    category: responsive
+    objective: "Request IMEI blocking of a lost or stolen mobile handset and notify your telecom operator."
+    steps_summary: >-
+      Contact your telecom operator immediately to suspend or replace the SIM, file a police report
+      as required, and submit a handset-blocking request through the official Sanchar Saathi CEIR portal.
+    affected_account_classes:
+      - telecom_mobile
+      - payments_upi
+      - banking_access
+      - messaging_app
+    effort_band: medium
+    reversibility: partially_reversible
+    user_inconvenience: medium
+    verification_level_available: V1
+    official_source_refs:
+      - https://www.eservices.dot.gov.in/service-list
+      - https://cybercrime.gov.in/webform/crimecatdes.aspx
+    reviewed_at: "2026-11-30"
+    reviewer_role: security_reviewer
+    uncertainty_note: "PHANTOM cannot verify SIM suspension or CEIR block status with operators."
+
+  - control_key: enable_sim_lock_and_operator_port_protection
+    version: "1.0.0"
+    title: "Enable SIM PIN lock and review operator SIM/port-out safeguards"
+    category: preventive
+    objective: "Add a possession-linked barrier against physical SIM misuse and unauthorised SIM changes."
+    steps_summary: >-
+      Enable a SIM PIN on your handset and review your telecom operator's official account alerts
+      and SIM-replacement verification controls. Never share OTPs or SIM-change codes.
+    affected_account_classes:
+      - telecom_mobile
+      - payments_upi
+      - banking_access
+    affected_dependency_types:
+      - OTP
+      - device-binding
+    effort_band: low
+    reversibility: reversible
+    user_inconvenience: low
+    verification_level_available: V1
+    official_source_refs:
+      - https://www.eservices.dot.gov.in/service-list
+      - https://cybercrime.gov.in/webform/crimecatdes.aspx
+    reviewed_at: "2026-11-30"
+    reviewer_role: security_reviewer
+    uncertainty_note: "Operator-side SIM-swap controls vary by carrier and are not observable by PHANTOM."
+    model_effect:
+      type: add_independent_barrier
+      target_dependency_type: OTP
+      barrier_delta: 1
+
+  - control_key: decouple_sms_recovery_to_authenticator_or_passkey
+    version: "1.0.0"
+    title: "Decouple SMS OTP recovery to authenticator app or hardware passkey"
+    category: preventive
+    objective: "Eliminate single-channel mobile-number recovery dependency across critical accounts."
+    steps_summary: >-
+      Where your provider supports it, replace SMS-based recovery and sign-in with an
+      authenticator app (TOTP) or FIDO2/passkey, and store backup recovery codes offline
+      outside PHANTOM.
+    affected_account_classes:
+      - primary_email
+      - banking_access
+      - messaging_app
+      - social_professional
+      - cloud_appstore
+    affected_dependency_types:
+      - OTP
+      - recovery-channel
+    effort_band: medium
+    reversibility: reversible
+    user_inconvenience: low
+    verification_level_available: V2
+    official_source_refs:
+      - https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12898&Mode=0
+      - https://www.cert-in.org.in/s2cMainServlet?VLCODE=CIAD-2020-0003&pageid=PUBVLNOTES02
+    reviewed_at: "2026-11-30"
+    reviewer_role: security_reviewer
+    uncertainty_note: >-
+      Modelled barrier gain assumes the provider allows disabling SMS fallback for recovery.
+      V2 accepts only a redacted confirmation summary without secrets or recovery codes.
+    model_effect:
+      type: add_independent_barrier
+      target_dependency_type: recovery-channel
+      barrier_delta: 1
+
+  - control_key: verify_payment_request_out_of_band
+    version: "1.0.0"
+    title: "Verify payment and collect requests via an independent official channel"
+    category: preventive
+    objective: "Prevent authorised push-payment (APP) manipulation by verifying identity and intent out-of-band."
+    steps_summary: >-
+      Before approving any UPI collect request, QR scan, or urgent transfer, pause and verify
+      the requester using an independently obtained phone number or official bank/PSP app channel.
+      Remember that entering your UPI PIN always sends money, never receives money.
+    affected_account_classes:
+      - payments_upi
+      - banking_access
+    effort_band: low
+    reversibility: reversible
+    user_inconvenience: low
+    verification_level_available: V1
+    official_source_refs:
+      - https://www.rbi.org.in/scriptS/PublicationsView.aspx?id=23810
+      - https://www.npci.org.in/fraud-awareness
+    reviewed_at: "2026-11-30"
+    reviewer_role: security_reviewer
+    uncertainty_note: "Behavioural safeguard; PHANTOM has no visibility into UPI or bank transactions."
+
+  - control_key: review_bank_and_psp_security_controls
+    version: "1.0.0"
+    title: "Review bank and UPI PSP transaction limits, alerts, and authentication settings"
+    category: preventive
+    objective: "Reduce blast radius of unauthorised or coerced payments using official bank/PSP controls."
+    steps_summary: >-
+      Inside your official bank and UPI app, review daily transfer limits, enable real-time
+      transaction alerts, disable unused international/online channels, and verify device-binding status.
+    affected_account_classes:
+      - payments_upi
+      - banking_access
+    affected_dependency_types:
+      - device-binding
+      - notification-channel
+    effort_band: low
+    reversibility: reversible
+    user_inconvenience: low
+    verification_level_available: V1
+    official_source_refs:
+      - https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12898&Mode=0
+      - https://www.npci.org.in/what-we-do/upi/faqs
+    reviewed_at: "2026-11-30"
+    reviewer_role: security_reviewer
+    uncertainty_note: "Settings are managed inside your bank/PSP app and cannot be read by PHANTOM."
+
+  - control_key: use_official_fraud_reporting_channel
+    version: "1.0.0"
+    title: "Contact bank/PSP immediately and report via 1930 / NCRP (cybercrime.gov.in)"
+    category: responsive
+    objective: "Trigger official financial-fraud escalation without delay."
+    steps_summary: >-
+      If you suspect active financial fraud or an authorised payment under deception, contact your
+      bank or payment service provider immediately via their verified official number/app, and
+      report the incident at 1930 or https://cybercrime.gov.in. Preserve original evidence outside PHANTOM.
+    affected_account_classes:
+      - payments_upi
+      - banking_access
+      - telecom_mobile
+    effort_band: low
+    reversibility: reversible
+    user_inconvenience: low
+    verification_level_available: V1
+    official_source_refs:
+      - https://cybercrime.gov.in/webform/crimecatdes.aspx
+      - https://www.npci.org.in/fraud-awareness
+    reviewed_at: "2026-11-30"
+    reviewer_role: security_reviewer
+    uncertainty_note: >-
+      PHANTOM does not file NCRP/1930 complaints or contact banks on your behalf, and cannot
+      guarantee transaction reversal or fund recovery.
+
+  - control_key: enable_uidai_biometric_lock
+    version: "1.0.0"
+    title: "Enable Aadhaar biometric lock via official UIDAI services"
+    category: preventive
+    objective: "Prevent unauthorised biometric-based Aadhaar authentication when not actively needed."
+    steps_summary: >-
+      Log in directly to the official UIDAI portal or mAadhaar app to enable Biometric Lock,
+      and unlock temporarily only when performing an intended biometric authentication.
+      Never enter your Aadhaar number, VID, or OTP into PHANTOM.
+    affected_account_classes:
+      - banking_access
+      - telecom_mobile
+    effort_band: low
+    reversibility: reversible
+    user_inconvenience: low
+    verification_level_available: V1
+    official_source_refs:
+      - https://www.uidai.gov.in/en/aadhaar-online-services
+      - https://uidai.gov.in/ml/authentication
+    reviewed_at: "2026-11-30"
+    reviewer_role: security_reviewer
+    uncertainty_note: "Biometric lock state is attested by the user (V1); PHANTOM has no UIDAI integration."
+
+  - control_key: review_uidai_authentication_history
+    version: "1.0.0"
+    title: "Review Aadhaar authentication history on official UIDAI portal"
+    category: detective
+    objective: "Check for unrecognised Aadhaar authentication events directly on UIDAI's official service."
+    steps_summary: >-
+      Visit the official UIDAI authentication history service to review recent authentication events.
+      If you see an unrecognised event, contact the relevant service provider and UIDAI support
+      through official channels. Never upload raw UIDAI screenshots containing Aadhaar/VID to PHANTOM.
+    affected_account_classes:
+      - banking_access
+      - telecom_mobile
+    effort_band: low
+    reversibility: reversible
+    user_inconvenience: low
+    verification_level_available: V1
+    official_source_refs:
+      - https://uidai.gov.in/ml/authentication
+      - https://www.uidai.gov.in/en/aadhaar-online-services
+    reviewed_at: "2026-11-30"
+    reviewer_role: security_reviewer
+    uncertainty_note: "Self-check only; PHANTOM never accesses UIDAI records or stores Aadhaar values."
+
+  - control_key: verify_authority_claims_via_official_channel
+    version: "1.0.0"
+    title: "Verify law-enforcement or government claims independently (Digital Arrest safeguard)"
+    category: responsive
+    objective: "Counter coercion and authority impersonation by ending unverified calls and verifying via official directories."
+    steps_summary: >-
+      Indian law enforcement and government agencies do not conduct 'digital arrests' or demand
+      transfers over video/voice calls. Disconnect, do not transfer funds or share OTPs, verify
+      independently via official government directories, and report to 1930 / NCRP.
+    affected_account_classes:
+      - telecom_mobile
+      - payments_upi
+      - banking_access
+      - messaging_app
+    effort_band: low
+    reversibility: reversible
+    user_inconvenience: low
+    verification_level_available: V1
+    official_source_refs:
+      - https://cybercrime.gov.in/Webform/theme/resources/advisories/ADVISORYTAU-ADV-003DigitalArrest06.03.2025.pdf
+      - https://cybercrime.gov.in/webform/crimecatdes.aspx
+    reviewed_at: "2026-11-30"
+    reviewer_role: security_reviewer
+    uncertainty_note: "Advisory-backed guidance; PHANTOM cannot verify caller identity or monitor calls."
+
+  - control_key: restrict_sideloaded_apks_and_unknown_sources
+    version: "1.0.0"
+    title: "Disable unknown-source APK installs and verify apps against official stores"
+    category: preventive
+    objective: "Reduce exposure to malicious Android APK campaigns (e.g., fake e-Challan/utility apps)."
+    steps_summary: >-
+      Keep 'Install unknown apps' disabled on Android, install applications only from official
+      app stores, and review OS Play Protect / device security settings. If a suspicious APK was
+      installed, disconnect from sensitive banking sessions and follow official CERT-In and vendor guidance.
+    affected_account_classes:
+      - payments_upi
+      - banking_access
+      - messaging_app
+      - cloud_appstore
+    effort_band: low
+    reversibility: reversible
+    user_inconvenience: low
+    verification_level_available: V1
+    official_source_refs:
+      - https://www.cert-in.org.in/
+    reviewed_at: "2026-11-30"
+    reviewer_role: security_reviewer
+    uncertainty_note: "PHANTOM does not scan your device, confirm malware infection, or remove apps."
+
+  - control_key: audit_screen_sharing_and_remote_access_apps
+    version: "1.0.0"
+    title: "Audit and remove unnecessary screen-sharing or remote-access applications"
+    category: detective
+    objective: "Prevent remote observation or manipulation of OTPs, banking apps, and UPI approvals."
+    steps_summary: >-
+      Review installed applications and accessibility permissions for remote-access or screen-sharing
+      tools. Never install or grant accessibility/screen-share permissions at a caller's request.
+    affected_account_classes:
+      - payments_upi
+      - banking_access
+      - telecom_mobile
+    effort_band: low
+    reversibility: reversible
+    user_inconvenience: low
+    verification_level_available: V1
+    official_source_refs:
+      - https://www.cert-in.org.in/s2cMainServlet?VLCODE=CIAD-2020-0003&pageid=PUBVLNOTES02
+    reviewed_at: "2026-11-30"
+    reviewer_role: security_reviewer
+    uncertainty_note: "User-performed device audit; PHANTOM has no endpoint visibility."
+
+  - control_key: review_messaging_linked_devices_and_2fa_pin
+    version: "1.0.0"
+    title: "Review linked devices and enable two-step verification PIN on messaging apps"
+    category: detective
+    objective: "Detect and remove unauthorised web/desktop sessions on primary messaging accounts."
+    steps_summary: >-
+      Open your messaging app's Linked Devices settings, remove any unrecognised sessions, and
+      enable a two-step verification PIN with a verified recovery email not solely tied to SMS.
+    affected_account_classes:
+      - messaging_app
+      - primary_email
+    affected_dependency_types:
+      - messaging-identity
+      - device-binding
+    effort_band: low
+    reversibility: reversible
+    user_inconvenience: low
+    verification_level_available: V1
+    official_source_refs:
+      - https://cybercrime.gov.in/webform/crimecatdes.aspx
+    reviewed_at: "2026-11-30"
+    reviewer_role: security_reviewer
+    uncertainty_note: "PHANTOM cannot inspect active messaging sessions without platform integration."
+
+  - control_key: report_impersonation_via_official_platform_and_ncrp
+    version: "1.0.0"
+    title: "Report impersonation profile via official platform channel and NCRP"
+    category: responsive
+    objective: "Alert contacts through a trusted channel and submit an official platform/NCRP impersonation report."
+    steps_summary: >-
+      If you confirm a public profile or handle is impersonating you without consent, report it
+      through the platform's official impersonation workflow and, where fraud is attempted,
+      to https://cybercrime.gov.in. Notify trusted contacts through an independent channel.
+    affected_account_classes:
+      - social_professional
+      - messaging_app
+    effort_band: medium
+    reversibility: reversible
+    user_inconvenience: low
+    verification_level_available: V1
+    official_source_refs:
+      - https://cybercrime.gov.in/webform/crimecatdes.aspx
+    reviewed_at: "2026-11-30"
+    reviewer_role: security_reviewer
+    uncertainty_note: "PHANTOM only surfaces candidate matches; it never accuses or files takedown requests."
+
+  - control_key: rotate_compromised_credentials_and_enable_passkeys
+    version: "1.0.0"
+    title: "Rotate exposed passwords and enable passkey/MFA on affected accounts"
+    category: recovery
+    objective: "Invalidate reused or breach-exposed credentials and strengthen account authentication."
+    steps_summary: >-
+      Where a verified email appears in a licensed breach catalogue, change the password on that
+      account and any account reusing it, using unique passwords and passkey/authenticator MFA.
+    affected_account_classes:
+      - primary_email
+      - banking_access
+      - social_professional
+      - cloud_appstore
+      - ecommerce_account
+    affected_dependency_types:
+      - recovery-channel
+    effort_band: medium
+    reversibility: reversible
+    user_inconvenience: medium
+    verification_level_available: V2
+    official_source_refs:
+      - https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12898&Mode=0
+      - https://cybercrime.gov.in/webform/crimecatdes.aspx
+    reviewed_at: "2026-11-30"
+    reviewer_role: security_reviewer
+    uncertainty_note: "Breach absence in checked catalogues does not prove credentials were never exposed."
+    model_effect:
+      type: add_independent_barrier
+      target_dependency_type: recovery-channel
+      barrier_delta: 1
+
+  - control_key: reduce_public_contact_and_document_exposure
+    version: "1.0.0"
+    title: "Review privacy settings and remove unnecessary public contact/document exposure"
+    category: preventive
+    objective: "Reduce the public social-engineering surface available for impersonation or pretexting."
+    steps_summary: >-
+      Audit public profiles, developer metadata, and self-published documents to limit unnecessary
+      display of personal phone numbers, addresses, and family/relationship details.
+    affected_account_classes:
+      - social_professional
+      - primary_email
+      - telecom_mobile
+    effort_band: medium
+    reversibility: partially_reversible
+    user_inconvenience: low
+    verification_level_available: V1
+    official_source_refs:
+      - https://cybercrime.gov.in/webform/crimecatdes.aspx
+    reviewed_at: "2026-11-30"
+    reviewer_role: security_reviewer
+    uncertainty_note: "Removal from one public page does not guarantee removal from third-party caches."
+
+  - control_key: verify_business_payment_changes_out_of_band
+    version: "1.0.0"
+    title: "Enforce out-of-band callback verification for vendor/beneficiary payment changes"
+    category: preventive
+    objective: "Prevent business email compromise (BEC) and invoice-redirection losses."
+    steps_summary: >-
+      Never approve bank-account or beneficiary changes received solely via email or messaging.
+      Verify using an independently recorded known-good phone number and dual-control approval.
+    affected_account_classes:
+      - primary_email
+      - banking_access
+      - payments_upi
+    effort_band: medium
+    reversibility: reversible
+    user_inconvenience: low
+    verification_level_available: V1
+    official_source_refs:
+      - https://www.rbi.org.in/scriptS/PublicationsView.aspx?id=23810
+      - https://www.npci.org.in/fraud-awareness
+    reviewed_at: "2026-11-30"
+    reviewer_role: security_reviewer
+    uncertainty_note: "Organisational process control; PHANTOM cannot inspect vendor mailboxes."
+
+  - control_key: verify_sebi_rbi_investment_registration
+    version: "1.0.0"
+    title: "Verify investment intermediary registration via SEBI/RBI official registers"
+    category: preventive
+    objective: "Prevent fake trading-app, guaranteed-return, and impersonated broker/advisor scams."
+    steps_summary: >-
+      Before transferring funds or joining any investment/trading group, verify the intermediary's
+      registration directly on official SEBI (sebi.gov.in) or RBI (rbi.org.in) portals and use
+      verified official payment channels rather than personal or mule bank accounts.
+    affected_account_classes:
+      - payments_upi
+      - banking_access
+      - messaging_app
+    effort_band: low
+    reversibility: reversible
+    user_inconvenience: low
+    verification_level_available: V1
+    official_source_refs:
+      - https://www.sebi.gov.in/intermediaries.html
+      - https://www.rbi.org.in/scriptS/PublicationsView.aspx?id=23810
+      - https://www.npci.org.in/fraud-awareness
+    reviewed_at: "2026-11-30"
+    reviewer_role: security_reviewer
+    uncertainty_note: "User-performed check against official SEBI/RBI registers; PHANTOM does not query SEBI or validate brokers."
+
+  - control_key: verify_rbi_digital_lending_app_registration
+    version: "1.0.0"
+    title: "Verify digital lending app against RBI-regulated entity disclosures"
+    category: preventive
+    objective: "Avoid predatory or unauthorised loan applications that harvest contacts or coerce borrowers."
+    steps_summary: >-
+      Check whether any digital lending app discloses a valid RBI-regulated bank or NBFC partner on
+      the official RBI website before installing or granting device permissions. Avoid sideloaded loan
+      APKs and never grant unnecessary contacts or gallery access.
+    affected_account_classes:
+      - payments_upi
+      - banking_access
+      - cloud_appstore
+    effort_band: low
+    reversibility: reversible
+    user_inconvenience: low
+    verification_level_available: V1
+    official_source_refs:
+      - https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12898&Mode=0
+      - https://cybercrime.gov.in/webform/crimecatdes.aspx
+    reviewed_at: "2026-11-30"
+    reviewer_role: security_reviewer
+    uncertainty_note: "PHANTOM cannot inspect installed loan apps or verify lender-NBFC agreements."
+
+  - control_key: configure_npci_upi_limits_and_circle_controls
+    version: "1.0.0"
+    title: "Configure NPCI UPI transaction limits and UPI Circle delegation safeguards"
+    category: preventive
+    objective: "Bound payment exposure and restrict delegated/secondary UPI spending permissions."
+    steps_summary: >-
+      Inside your official UPI app, set conservative per-transaction and daily limits, review any
+      UPI Circle / delegated-user permissions or mandates, and disable unused autopay mandates.
+    affected_account_classes:
+      - payments_upi
+      - banking_access
+    affected_dependency_types:
+      - device-binding
+      - notification-channel
+    effort_band: low
+    reversibility: reversible
+    user_inconvenience: low
+    verification_level_available: V1
+    official_source_refs:
+      - https://www.npci.org.in/what-we-do/upi/faqs
+      - https://www.npci.org.in/fraud-awareness
+    reviewed_at: "2026-11-30"
+    reviewer_role: security_reviewer
+    uncertainty_note: "UPI limits and UPI Circle settings are managed in your PSP app and are not observable by PHANTOM."
+
+  - control_key: verify_voice_video_deepfake_out_of_band
+    version: "1.0.0"
+    title: "Verify urgent voice/video requests out-of-band (synthetic media safeguard)"
+    category: preventive
+    objective: "Counter synthetic voice or video (deepfake) impersonation of family, colleagues, or officials."
+    steps_summary: >-
+      If an urgent call or video message requests money, OTPs, or sensitive actions, hang up and
+      call back on a pre-existing known-good number or verify using a pre-agreed family/team
+      passphrase. PHANTOM does not perform biometric or media deepfake detection.
+    affected_account_classes:
+      - telecom_mobile
+      - messaging_app
+      - payments_upi
+      - social_professional
+    effort_band: low
+    reversibility: reversible
+    user_inconvenience: low
+    verification_level_available: V1
+    official_source_refs:
+      - https://cybercrime.gov.in/Webform/theme/resources/advisories/ADVISORYTAU-ADV-003DigitalArrest06.03.2025.pdf
+      - https://www.rbi.org.in/scriptS/PublicationsView.aspx?id=23810
+    reviewed_at: "2026-11-30"
+    reviewer_role: security_reviewer
+    uncertainty_note: "PHANTOM never issues a biometric deepfake verdict; out-of-band verification is user-performed."
+
+  - control_key: review_upi_autopay_and_delegated_mandates
+    version: "1.0.0"
+    title: "Audit active UPI AutoPay mandates and UPI Circle/Lite delegations"
+    category: detective
+    objective: "Identify and revoke unrecognised recurring UPI mandates or delegated payment permissions."
+    steps_summary: >-
+      Open your UPI app's AutoPay / Mandates section and UPI Circle settings, verify every active
+      mandate against your known subscriptions, and revoke any unfamiliar mandate immediately.
+    affected_account_classes:
+      - payments_upi
+      - banking_access
+    effort_band: low
+    reversibility: reversible
+    user_inconvenience: low
+    verification_level_available: V1
+    official_source_refs:
+      - https://www.npci.org.in/what-we-do/upi/faqs
+      - https://www.rbi.org.in/
+    reviewed_at: "2026-11-30"
+    reviewer_role: security_reviewer
+    uncertainty_note: "Mandate state is managed inside your PSP app and is not observable by PHANTOM."
+
+  - control_key: audit_messaging_companion_linked_devices
+    version: "1.0.0"
+    title: "Audit WhatsApp and Telegram linked companion devices and enable 2SV PIN"
+    category: preventive
+    objective: "Remove unrecognised web/desktop companion sessions and add an independent 2-step verification PIN."
+    steps_summary: >-
+      Check Linked Devices in WhatsApp and Active Sessions in Telegram, sign out any unrecognised
+      sessions, and enable Two-Step Verification with a dedicated PIN.
+    affected_account_classes:
+      - messaging_app
+    affected_dependency_types:
+      - messaging-identity
+      - device-binding
+    effort_band: low
+    reversibility: reversible
+    user_inconvenience: low
+    verification_level_available: V2
+    official_source_refs:
+      - https://www.cert-in.org.in/
+    reviewed_at: "2026-11-30"
+    reviewer_role: security_reviewer
+    uncertainty_note: "Companion session state is user-verified inside the messaging app."
+    model_effect:
+      type: add_independent_barrier
+      target_dependency_type: messaging-identity
+      barrier_delta: 1
+
+  - control_key: verify_digilocker_consent_and_authorized_apps
+    version: "1.0.0"
+    title: "Review DigiLocker and e-Sign consent history and revoke unused access"
+    category: detective
+    objective: "Reduce unauthorised document-sharing exposure across third-party KYC apps."
+    steps_summary: >-
+      Sign in to the official DigiLocker portal, review Issued Documents and Consent/Authorized
+      Applications history, and revoke consent for services you no longer use.
+    affected_account_classes:
+      - cloud_appstore
+      - banking_access
+    effort_band: low
+    reversibility: reversible
+    user_inconvenience: low
+    verification_level_available: V1
+    official_source_refs:
+      - https://www.digilocker.gov.in/
+    reviewed_at: "2026-11-30"
+    reviewer_role: security_reviewer
+    uncertainty_note: "PHANTOM never connects to DigiLocker or stores identity document values."
+
+  - control_key: enforce_domain_dmarc_and_dual_invoice_approval
+    version: "1.0.0"
+    title: "Enforce strict DMARC/SPF on business domains and dual-channel invoice verification"
+    category: preventive
+    objective: "Prevent lookalike-domain BEC and public-filing-seeded vendor/invoice redirection."
+    steps_summary: >-
+      Configure SPF and DMARC (p=quarantine or p=reject) on owned domains and require out-of-band
+      voice/known-contact confirmation before acting on bank-detail or GST invoice changes.
+    affected_account_classes:
+      - primary_email
+      - banking_access
+    effort_band: medium
+    reversibility: reversible
+    user_inconvenience: low
+    verification_level_available: V2
+    official_source_refs:
+      - https://www.cert-in.org.in/
+    reviewed_at: "2026-11-30"
+    reviewer_role: security_reviewer
+    uncertainty_note: "DNS posture can be re-checked via public DoH; internal invoice approvals are user-attested."

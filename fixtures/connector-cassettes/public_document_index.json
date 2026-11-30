@@ -1,0 +1,36 @@
+{
+  "connectorId": "public_document_index",
+  "recordedAt": "2026-11-20T10:05:00.000Z",
+  "documents": [
+    {
+      "anchorMatch": "aarav.demo@phantom-test.invalid",
+      "anchorType": "email",
+      "sourceUri": "https://public-docs.phantom-test.invalid/notices/2026-tech-fellowship-list.pdf",
+      "observedAt": "2026-10-12T00:00:00.000Z",
+      "contentType": "application/pdf",
+      "documentTitle": "2026 Public Fellowship Merit List (Demo)",
+      "publisher": "Phantom Demo Institute",
+      "snippet": "Public PDF notice (demo): Selected candidate contact aarav.demo@phantom-test.invalid listed in public fellowship merit-list announcement."
+    },
+    {
+      "anchorMatch": "aarav-demo.invalid",
+      "anchorType": "domain",
+      "sourceUri": "https://public-docs.phantom-test.invalid/directory/vendor-registry.html",
+      "observedAt": "2026-11-01T00:00:00.000Z",
+      "contentType": "text/html",
+      "documentTitle": "Public Vendor & Domain Registry (Demo)",
+      "publisher": "Phantom Demo Registry",
+      "snippet": "Public HTML directory (demo): Domain aarav-demo.invalid listed under verified technical consultant contacts."
+    },
+    {
+      "anchorMatch": "@aarav-demo-invalid",
+      "anchorType": "handle",
+      "sourceUri": "https://public-docs.phantom-test.invalid/events/speaker-roster.html",
+      "observedAt": "2026-11-08T00:00:00.000Z",
+      "contentType": "text/html",
+      "documentTitle": "Public Conference Speaker Roster (Demo)",
+      "publisher": "India Tech Demo Conf",
+      "snippet": "Public speaker roster (demo): Handle @aarav-demo-invalid listed for Bengaluru security track."
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "connectorId": "hibp_email",
+  "recordedAt": "2026-11-15T09:15:00.000Z",
+  "sourceAttribution": "Have I Been Pwned (HIBP v3)",
+  "accounts": [
+    {
+      "email": "hibp-integration-tests@hibp.com",
+      "breaches": [
+        {
+          "Name": "Adobe",
+          "Title": "Adobe",
+          "Domain": "adobe.com",
+          "BreachDate": "2013-10-04",
+          "AddedDate": "2013-12-04T00:00:00Z",
+          "DataClasses": ["Email addresses", "Password hints", "Passwords", "Usernames"],
+          "IsVerified": true
+        }
+      ]
+    },
+    {
+      "email": "aarav.demo@phantom-test.invalid",
+      "breaches": [
+        {
+          "Name": "PhantomDemoForum2024",
+          "Title": "Phantom Demo Forum (2024)",
+          "Domain": "forum.phantom-test.invalid",
+          "BreachDate": "2024-08-19",
+          "AddedDate": "2024-09-01T00:00:00Z",
+          "DataClasses": ["Email addresses", "Usernames", "Passwords"],
+          "IsVerified": true
+        },
+        {
+          "Name": "TestCloudStorage2025",
+          "Title": "Test Cloud Storage (2025)",
+          "Domain": "cloud.phantom-test.invalid",
+          "BreachDate": "2025-02-11",
+          "AddedDate": "2025-03-02T00:00:00Z",
+          "DataClasses": ["Email addresses", "IP addresses", "Names"],
+          "IsVerified": true
+        }
+      ]
+    }
+  ]
+}

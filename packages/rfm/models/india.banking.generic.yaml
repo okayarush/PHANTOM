@@ -1,0 +1,40 @@
+model_id: india.banking.generic
+version: 1.0.0
+provider_class: banking_access
+status: published
+jurisdiction: IN
+last_verified_at: "2026-11-29"
+review_owner: security-review
+confidence: 0.76
+criticality_class: payments
+source_refs:
+  - source_id: rbi-internet-banking-controls
+    url: "https://www.rbi.org.in/"
+    accessed_at: "2026-11-29"
+    notes: "RBI public guidelines on two-factor authentication and customer verification for digital banking."
+routes:
+  - route_id: mobile-otp-and-kyc-knowledge-route
+    description: "Generic retail banking access recovery condition set relying on registered mobile OTP and customer profile attributes."
+    conditions:
+      - condition_id: customer_dob_or_pan_knowledge
+        factor_type: knowledge
+        attribute_class: government_identifier
+        required: true
+        evidence_policy: dossier_or_breach_assumption
+        confidence: 0.76
+        notes: "Customer PAN/DOB/KYC identifier attribute class."
+      - condition_id: registered_mobile_otp
+        factor_type: possession
+        attribute_class: registered_mobile_control
+        required: true
+        independence_group: mobile_sim_channel
+        evidence_policy: user_declared_dependency
+        confidence: 0.82
+        notes: "Possession of the bank-registered mobile number for OTP."
+      - condition_id: bank_cooling_policy
+        factor_type: policy
+        attribute_class: documented_cooling_or_review
+        required: true
+        evidence_policy: public_documentation
+        confidence: 0.75
+        notes: "Cooling-off period for newly added beneficiaries or password resets."

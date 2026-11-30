@@ -1,0 +1,1355 @@
+catalogue_version: "2.1.0"
+jurisdiction: "IN"
+reviewed_at: "2026-11-30"
+reviewer_role: "security_reviewer"
+scenarios:
+  # 1. IN-TEL-001 (P0 Demo Scenario 1)
+  - scenario_key: IN-TEL-001
+    version: "1.0.0"
+    jurisdiction: "IN"
+    family: telecom_number_control
+    name: sim_and_mobile_number_dependency_concentration
+    status: reviewed
+    coverage_mode: known_in_scope
+    p0_demo_slice: true
+    summary: >-
+      A verified mobile number serves as the recovery or OTP dependency for multiple declared
+      critical accounts (email, payments, messaging), creating concentrated blast radius if
+      SIM control is lost.
+    relevant_assets:
+      - verified_mobile_anchor
+      - declared_payment_account
+      - declared_messaging_account
+      - declared_primary_email
+    relevant_attribute_classes:
+      - telecom_metadata_class_assumed_known
+      - account_dependency_mobile_number
+    observable_signal_types:
+      - verified_anchor_exposure
+      - public_contact_exposure
+    correlated_signal_types:
+      - mobile_to_account_dependency_concentration
+      - ala_single_channel_telecom_barrier
+    user_attested_signal_types:
+      - unexpected_sim_or_service_loss
+      - general_preventive_check
+    modelled_conditions:
+      - condition_key: verified_mobile_anchor_present
+        basis_required: USER_ATTESTED
+      - condition_key: multiple_critical_accounts_depend_on_mobile
+        basis_required: MODELLED
+    applicability_policy:
+      never_claim_transaction_visibility_without_integration: true
+      never_claim_sim_swap_without_operator_signal: true
+      no_probability_without_calibration: true
+    control_keys:
+      - review_sanchar_saathi_tafcop_connections
+      - enable_sim_lock_and_operator_port_protection
+      - decouple_sms_recovery_to_authenticator_or_passkey
+    source_refs:
+      - https://www.eservices.dot.gov.in/service-list
+      - https://cybercrime.gov.in/webform/crimecatdes.aspx
+    source_review_date: "2026-11-30"
+    confidence: High
+    severity_default: High
+    known_limitations: >-
+      PHANTOM cannot query telecom operator HLR/SIM-change logs or DoT TAFCOP directly;
+      it models dependency concentration from verified anchors and user declarations.
+    reviewer_role: security_reviewer
+
+  # 2. IN-TEL-002
+  - scenario_key: IN-TEL-002
+    version: "1.0.0"
+    jurisdiction: "IN"
+    family: telecom_number_control
+    name: unauthorised_mobile_connection_subscriber_identity_concern
+    status: draft
+    coverage_mode: unsupported_by_product
+    p0_demo_slice: false
+    summary: >-
+      Concern that an unrecognised mobile connection may exist against a user's subscriber identity.
+    relevant_assets:
+      - verified_mobile_anchor
+    relevant_attribute_classes:
+      - government_identifier_class_assumed_known
+      - telecom_metadata_class_assumed_known
+    observable_signal_types: []
+    correlated_signal_types: []
+    user_attested_signal_types:
+      - general_preventive_check
+    modelled_conditions:
+      - condition_key: verified_mobile_anchor_present
+        basis_required: USER_ATTESTED
+    applicability_policy:
+      never_claim_transaction_visibility_without_integration: true
+      never_claim_sim_swap_without_operator_signal: true
+      no_probability_without_calibration: true
+    control_keys:
+      - review_sanchar_saathi_tafcop_connections
+    source_refs:
+      - https://www.eservices.dot.gov.in/service-list
+    source_review_date: "2026-11-30"
+    confidence: Low
+    severity_default: Medium
+    known_limitations: >-
+      Requires direct user self-check on DoT Sanchar Saathi (TAFCOP); PHANTOM has no
+      authorised telecom subscriber-registry integration.
+    reviewer_role: security_reviewer
+
+  # 3. IN-TEL-003
+  - scenario_key: IN-TEL-003
+    version: "1.0.0"
+    jurisdiction: "IN"
+    family: telecom_number_control
+    name: lost_or_stolen_handset_exposure
+    status: reviewed
+    coverage_mode: known_in_scope
+    p0_demo_slice: false
+    summary: >-
+      A lost or stolen handset holding an active SIM and logged-in payment/messaging apps
+      exposes dependent accounts if SIM PIN and device protections are absent.
+    relevant_assets:
+      - verified_mobile_anchor
+      - declared_payment_account
+      - declared_messaging_account
+    relevant_attribute_classes:
+      - account_dependency_mobile_number
+    observable_signal_types: []
+    correlated_signal_types:
+      - mobile_to_account_dependency_concentration
+    user_attested_signal_types:
+      - unexpected_sim_or_service_loss
+    modelled_conditions:
+      - condition_key: multiple_critical_accounts_depend_on_mobile
+        basis_required: MODELLED
+    applicability_policy:
+      never_claim_transaction_visibility_without_integration: true
+      never_claim_sim_swap_without_operator_signal: true
+      no_probability_without_calibration: true
+    control_keys:
+      - block_lost_handset_ceir
+      - enable_sim_lock_and_operator_port_protection
+    source_refs:
+      - https://www.eservices.dot.gov.in/service-list
+    source_review_date: "2026-11-30"
+    confidence: Medium
+    severity_default: High
+    known_limitations: "PHANTOM cannot check handset lock, IMEI status, or SIM PIN state."
+    reviewer_role: security_reviewer
+
+  # 4. IN-PAY-001
+  - scenario_key: IN-PAY-001
+    version: "1.0.0"
+    jurisdiction: "IN"
+    family: digital_payment_manipulation
+    name: upi_collect_qr_payment_deception_readiness
+    status: reviewed
+    coverage_mode: known_in_scope
+    p0_demo_slice: false
+    summary: >-
+      Readiness assessment for UPI collect-request and QR-code payment-vs-receipt deception
+      where payment accounts are declared.
+    relevant_assets:
+      - declared_payment_account
+      - verified_mobile_anchor
+    relevant_attribute_classes:
+      - payment_attribute_class_assumed_known
+      - public_contact_information
+    observable_signal_types:
+      - verified_anchor_exposure
+    correlated_signal_types: []
+    user_attested_signal_types:
+      - suspicious_payment_request
+    modelled_conditions:
+      - condition_key: payment_account_declared
+        basis_required: USER_ATTESTED
+    applicability_policy:
+      never_claim_transaction_visibility_without_integration: true
+      no_probability_without_calibration: true
+    control_keys:
+      - verify_payment_request_out_of_band
+      - review_bank_and_psp_security_controls
+    source_refs:
+      - https://www.npci.org.in/fraud-awareness
+      - https://www.npci.org.in/what-we-do/upi/faqs
+    source_review_date: "2026-11-30"
+    confidence: Medium
+    severity_default: Medium
+    known_limitations: "PHANTOM has no access to UPI handles, collect requests, or bank transactions."
+    reviewer_role: security_reviewer
+
+  # 5. IN-PAY-002 (P0 Demo Scenario 2)
+  - scenario_key: IN-PAY-002
+    version: "1.0.0"
+    jurisdiction: "IN"
+    family: digital_payment_manipulation
+    name: authorised_push_payment_manipulation_exposure
+    status: reviewed
+    coverage_mode: known_in_scope
+    p0_demo_slice: true
+    summary: >-
+      Public contact exposure combined with a declared payment account creates a modelled
+      social-engineering surface for authorised push-payment (APP) manipulation. Distinct from
+      unauthorised account takeover.
+    relevant_assets:
+      - declared_payment_account
+      - verified_mobile_anchor
+      - primary_messaging_account
+    relevant_attribute_classes:
+      - public_contact_information
+      - professional_or_family_relationship_context
+      - account_dependency_mobile_number
+    observable_signal_types:
+      - verified_anchor_exposure
+      - public_contact_exposure
+    correlated_signal_types:
+      - social_engineering_surface_present
+    user_attested_signal_types:
+      - suspicious_payment_request
+      - payment_authorised_under_deception
+    modelled_conditions:
+      - condition_key: exposed_contact_context
+        basis_required: OBSERVED
+      - condition_key: payment_account_declared
+        basis_required: USER_ATTESTED
+    applicability_policy:
+      never_claim_transaction_visibility_without_integration: true
+      distinct_from_unauthorised_takeover: true
+      no_probability_without_calibration: true
+    control_keys:
+      - verify_payment_request_out_of_band
+      - review_bank_and_psp_security_controls
+      - use_official_fraud_reporting_channel
+    source_refs:
+      - https://www.rbi.org.in/scriptS/PublicationsView.aspx?id=23810
+      - https://www.npci.org.in/fraud-awareness
+    source_review_date: "2026-11-30"
+    confidence: High
+    severity_default: High
+    known_limitations: >-
+      Modelled social-engineering surface only; PHANTOM cannot detect live transactions,
+      verify payment intent, or claim that an account takeover occurred.
+    reviewer_role: security_reviewer
+
+  # 6. IN-PAY-003
+  - scenario_key: IN-PAY-003
+    version: "1.0.0"
+    jurisdiction: "IN"
+    family: digital_payment_manipulation
+    name: fake_bank_customer_care_refund_impersonation
+    status: draft
+    coverage_mode: not_yet_modelled
+    p0_demo_slice: false
+    summary: >-
+      Deception via fake customer-care numbers or refund links impersonating banks or payment apps.
+    relevant_assets:
+      - declared_payment_account
+    relevant_attribute_classes:
+      - public_contact_information
+    observable_signal_types: []
+    correlated_signal_types: []
+    user_attested_signal_types:
+      - suspicious_payment_request
+    modelled_conditions:
+      - condition_key: payment_account_declared
+        basis_required: USER_ATTESTED
+    applicability_policy:
+      never_claim_transaction_visibility_without_integration: true
+      no_probability_without_calibration: true
+    control_keys:
+      - verify_payment_request_out_of_band
+      - use_official_fraud_reporting_channel
+    source_refs:
+      - https://www.npci.org.in/fraud-awareness
+    source_review_date: "2026-11-30"
+    confidence: Low
+    severity_default: Medium
+    known_limitations: "P1 scenario expansion; PHANTOM does not crawl search-engine fake helpline ads."
+    reviewer_role: security_reviewer
+
+  # 7. IN-PAY-004
+  - scenario_key: IN-PAY-004
+    version: "1.0.0"
+    jurisdiction: "IN"
+    family: digital_payment_manipulation
+    name: aeps_biometric_enabled_transaction_concern
+    status: draft
+    coverage_mode: unsupported_by_product
+    p0_demo_slice: false
+    summary: >-
+      Concern regarding Aadhaar-enabled Payment System (AEPS) or biometric-enabled transactions.
+    relevant_assets:
+      - declared_payment_account
+    relevant_attribute_classes:
+      - government_identifier_class_assumed_known
+    observable_signal_types: []
+    correlated_signal_types: []
+    user_attested_signal_types:
+      - unrecognised_uidai_authentication
+    modelled_conditions: []
+    applicability_policy:
+      never_claim_transaction_visibility_without_integration: true
+      never_store_aadhaar_or_biometric: true
+      no_probability_without_calibration: true
+    control_keys:
+      - enable_uidai_biometric_lock
+      - review_uidai_authentication_history
+      - use_official_fraud_reporting_channel
+    source_refs:
+      - https://www.uidai.gov.in/en/aadhaar-online-services
+      - https://uidai.gov.in/ml/authentication
+    source_review_date: "2026-11-30"
+    confidence: Low
+    severity_default: Medium
+    known_limitations: "Integration-required for transaction verification; zero biometric or Aadhaar values stored."
+    reviewer_role: security_reviewer
+
+  # 8. IN-IDN-001 (P0 Demo Scenario 4)
+  - scenario_key: IN-IDN-001
+    version: "1.0.0"
+    jurisdiction: "IN"
+    family: identity_kyc_misuse
+    name: aadhaar_authentication_history_concern_user_attested
+    status: reviewed
+    coverage_mode: known_in_scope
+    p0_demo_slice: true
+    summary: >-
+      User-attested concern regarding an unrecognised Aadhaar authentication event or
+      biometric-lock readiness, recorded without storing any Aadhaar number, VID, or OTP.
+    relevant_assets:
+      - declared_banking_account
+      - verified_mobile_anchor
+    relevant_attribute_classes:
+      - government_identifier_class_assumed_known
+    observable_signal_types: []
+    correlated_signal_types: []
+    user_attested_signal_types:
+      - unrecognised_uidai_authentication
+      - general_preventive_check
+    modelled_conditions:
+      - condition_key: government_id_class_assumed_known
+        basis_required: ASSUMED
+    applicability_policy:
+      never_claim_transaction_visibility_without_integration: true
+      never_store_aadhaar_or_biometric: true
+      no_probability_without_calibration: true
+    control_keys:
+      - review_uidai_authentication_history
+      - enable_uidai_biometric_lock
+      - use_official_fraud_reporting_channel
+    source_refs:
+      - https://uidai.gov.in/ml/authentication
+      - https://www.uidai.gov.in/en/aadhaar-online-services
+    source_review_date: "2026-11-30"
+    confidence: Medium
+    severity_default: Medium
+    known_limitations: >-
+      PHANTOM has no UIDAI integration and never accepts or stores Aadhaar numbers, VIDs,
+      OTPs, or raw authentication screenshots.
+    reviewer_role: security_reviewer
+
+  # 9. IN-IDN-002
+  - scenario_key: IN-IDN-002
+    version: "1.0.0"
+    jurisdiction: "IN"
+    family: identity_kyc_misuse
+    name: kyc_pan_identity_document_exposure_class
+    status: reviewed
+    coverage_mode: known_in_scope
+    p0_demo_slice: false
+    summary: >-
+      Public document exposure where identity-document-class strings were detected and redacted
+      in memory, indicating potential KYC pretexting surface.
+    relevant_assets:
+      - verified_email_anchor
+      - declared_banking_account
+    relevant_attribute_classes:
+      - government_identifier_class_assumed_known
+    observable_signal_types:
+      - public_document_exposure_redacted
+    correlated_signal_types: []
+    user_attested_signal_types: []
+    modelled_conditions:
+      - condition_key: public_exposure_observed
+        basis_required: OBSERVED
+    applicability_policy:
+      never_store_aadhaar_or_biometric: true
+      no_probability_without_calibration: true
+    control_keys:
+      - reduce_public_contact_and_document_exposure
+      - enable_uidai_biometric_lock
+    source_refs:
+      - https://cybercrime.gov.in/webform/crimecatdes.aspx
+    source_review_date: "2026-11-30"
+    confidence: Medium
+    severity_default: Medium
+    known_limitations: "All Aadhaar/PAN strings are redacted before storage; PHANTOM cannot query credit bureaus."
+    reviewer_role: security_reviewer
+
+  # 10. IN-SOC-001 (P0 Demo Scenario 3)
+  - scenario_key: IN-SOC-001
+    version: "1.0.0"
+    jurisdiction: "IN"
+    family: social_engineering_coercion
+    name: digital_arrest_authority_impersonation_readiness
+    status: reviewed
+    coverage_mode: known_in_scope
+    p0_demo_slice: true
+    summary: >-
+      Advisory-backed readiness and defensive triage for 'digital arrest' and law-enforcement
+      impersonation coercion patterns described by I4C.
+    relevant_assets:
+      - verified_mobile_anchor
+      - declared_payment_account
+      - declared_messaging_account
+    relevant_attribute_classes:
+      - public_contact_information
+      - government_identifier_class_assumed_known
+    observable_signal_types:
+      - verified_anchor_exposure
+      - public_contact_exposure
+    correlated_signal_types:
+      - social_engineering_surface_present
+    user_attested_signal_types:
+      - digital_arrest_or_authority_call
+    modelled_conditions:
+      - condition_key: exposed_contact_context
+        basis_required: OBSERVED
+    applicability_policy:
+      never_claim_transaction_visibility_without_integration: true
+      no_scam_script_or_accusation: true
+      no_probability_without_calibration: true
+    control_keys:
+      - verify_authority_claims_via_official_channel
+      - use_official_fraud_reporting_channel
+      - report_suspected_fraud_communication_chakshu
+    source_refs:
+      - https://cybercrime.gov.in/Webform/theme/resources/advisories/ADVISORYTAU-ADV-003DigitalArrest06.03.2025.pdf
+      - https://cybercrime.gov.in/webform/crimecatdes.aspx
+    source_review_date: "2026-11-30"
+    confidence: High
+    severity_default: High
+    known_limitations: >-
+      PHANTOM does not monitor phone/video calls or infer victim status from a phone number
+      or public profile.
+    reviewer_role: security_reviewer
+
+  # 11. IN-SOC-002
+  - scenario_key: IN-SOC-002
+    version: "1.0.0"
+    jurisdiction: "IN"
+    family: social_engineering_coercion
+    name: family_emergency_impersonation_surface
+    status: reviewed
+    coverage_mode: known_in_scope
+    p0_demo_slice: false
+    summary: >-
+      Publicly exposed contact and relationship context may make family-emergency pretexting
+      easier to craft.
+    relevant_assets:
+      - verified_mobile_anchor
+      - declared_messaging_account
+    relevant_attribute_classes:
+      - public_contact_information
+      - professional_or_family_relationship_context
+    observable_signal_types:
+      - public_contact_exposure
+    correlated_signal_types:
+      - social_engineering_surface_present
+    user_attested_signal_types:
+      - suspicious_payment_request
+    modelled_conditions:
+      - condition_key: exposed_contact_context
+        basis_required: OBSERVED
+    applicability_policy:
+      no_scam_script_or_accusation: true
+      no_probability_without_calibration: true
+    control_keys:
+      - verify_payment_request_out_of_band
+      - reduce_public_contact_and_document_exposure
+    source_refs:
+      - https://www.npci.org.in/fraud-awareness
+      - https://cybercrime.gov.in/webform/crimecatdes.aspx
+    source_review_date: "2026-11-30"
+    confidence: Medium
+    severity_default: Medium
+    known_limitations: "Models public-exposure plausibility only; does not monitor messages or calls."
+    reviewer_role: security_reviewer
+
+  # 12. IN-SOC-003
+  - scenario_key: IN-SOC-003
+    version: "1.0.0"
+    jurisdiction: "IN"
+    family: social_engineering_coercion
+    name: courier_echallan_utility_impersonation_surface
+    status: reviewed
+    coverage_mode: known_in_scope
+    p0_demo_slice: false
+    summary: >-
+      Public mobile/email exposure increases exposure to courier, e-Challan, or utility-disconnection
+      phishing and smishing lures.
+    relevant_assets:
+      - verified_mobile_anchor
+      - verified_email_anchor
+    relevant_attribute_classes:
+      - public_contact_information
+    observable_signal_types:
+      - verified_anchor_exposure
+    correlated_signal_types: []
+    user_attested_signal_types:
+      - suspected_malicious_apk_install
+    modelled_conditions:
+      - condition_key: exposed_contact_context
+        basis_required: OBSERVED
+    applicability_policy:
+      no_scam_script_or_accusation: true
+      no_probability_without_calibration: true
+    control_keys:
+      - report_suspected_fraud_communication_chakshu
+      - restrict_sideloaded_apks_and_unknown_sources
+    source_refs:
+      - https://www.cert-in.org.in/
+      - https://www.eservices.dot.gov.in/service-list
+    source_review_date: "2026-11-30"
+    confidence: Medium
+    severity_default: Medium
+    known_limitations: "PHANTOM does not inspect SMS inboxes or messaging apps."
+    reviewer_role: security_reviewer
+
+  # 13. IN-DEV-001 (P0 Demo Scenario 5)
+  - scenario_key: IN-DEV-001
+    version: "1.0.0"
+    jurisdiction: "IN"
+    family: device_app_compromise
+    name: malicious_apk_advisory_relevance
+    status: reviewed
+    coverage_mode: known_in_scope
+    p0_demo_slice: true
+    summary: >-
+      CERT-In advisory relevance for malicious Android APK campaigns (such as RTO/e-Challan lures)
+      combined with declared payment/messaging accounts or user-attested APK concern.
+    relevant_assets:
+      - declared_payment_account
+      - declared_banking_account
+      - declared_messaging_account
+    relevant_attribute_classes:
+      - account_dependency_mobile_number
+    observable_signal_types:
+      - certin_advisory_reference
+    correlated_signal_types: []
+    user_attested_signal_types:
+      - suspected_malicious_apk_install
+    modelled_conditions:
+      - condition_key: payment_account_declared
+        basis_required: USER_ATTESTED
+    applicability_policy:
+      never_claim_device_scan_or_cleanup: true
+      no_probability_without_calibration: true
+    control_keys:
+      - restrict_sideloaded_apks_and_unknown_sources
+      - audit_screen_sharing_and_remote_access_apps
+      - use_official_fraud_reporting_channel
+    source_refs:
+      - https://www.cert-in.org.in/
+    source_review_date: "2026-11-30"
+    confidence: Medium
+    severity_default: High
+    known_limitations: >-
+      PHANTOM does not inspect your device, confirm malware infection, or remove malicious
+      applications; advisory matching is informational and defensive only.
+    reviewer_role: security_reviewer
+
+  # 14. IN-DEV-002
+  - scenario_key: IN-DEV-002
+    version: "1.0.0"
+    jurisdiction: "IN"
+    family: device_app_compromise
+    name: remote_access_screen_sharing_concern_user_attested
+    status: reviewed
+    coverage_mode: known_in_scope
+    p0_demo_slice: false
+    summary: >-
+      User-attested concern involving remote-access or screen-sharing applications while
+      holding financial or banking accounts.
+    relevant_assets:
+      - declared_payment_account
+      - declared_banking_account
+    relevant_attribute_classes:
+      - account_dependency_mobile_number
+    observable_signal_types: []
+    correlated_signal_types: []
+    user_attested_signal_types:
+      - suspected_remote_access_abuse
+    modelled_conditions:
+      - condition_key: payment_account_declared
+        basis_required: USER_ATTESTED
+    applicability_policy:
+      never_claim_device_scan_or_cleanup: true
+      no_probability_without_calibration: true
+    control_keys:
+      - audit_screen_sharing_and_remote_access_apps
+      - use_official_fraud_reporting_channel
+    source_refs:
+      - https://www.cert-in.org.in/s2cMainServlet?VLCODE=CIAD-2020-0003&pageid=PUBVLNOTES02
+    source_review_date: "2026-11-30"
+    confidence: Medium
+    severity_default: High
+    known_limitations: "PHANTOM cannot inspect installed apps or active screen-sharing sessions."
+    reviewer_role: security_reviewer
+
+  # 15. IN-ACC-001
+  - scenario_key: IN-ACC-001
+    version: "1.0.0"
+    jurisdiction: "IN"
+    family: messaging_social_identity
+    name: messaging_account_dependency_and_recovery_exposure
+    status: reviewed
+    coverage_mode: known_in_scope
+    p0_demo_slice: false
+    summary: >-
+      Declared messaging account depends on a mobile anchor or primary email without an
+      independent recovery barrier.
+    relevant_assets:
+      - declared_messaging_account
+      - verified_mobile_anchor
+    relevant_attribute_classes:
+      - account_dependency_mobile_number
+    observable_signal_types: []
+    correlated_signal_types:
+      - mobile_to_account_dependency_concentration
+    user_attested_signal_types:
+      - unrecognised_linked_device
+    modelled_conditions:
+      - condition_key: messaging_account_declared
+        basis_required: USER_ATTESTED
+    applicability_policy:
+      never_claim_transaction_visibility_without_integration: true
+      no_probability_without_calibration: true
+    control_keys:
+      - review_messaging_linked_devices_and_2fa_pin
+      - decouple_sms_recovery_to_authenticator_or_passkey
+    source_refs:
+      - https://cybercrime.gov.in/webform/crimecatdes.aspx
+    source_review_date: "2026-11-30"
+    confidence: Medium
+    severity_default: Medium
+    known_limitations: "PHANTOM cannot inspect messaging linked-device lists or 2FA PIN state."
+    reviewer_role: security_reviewer
+
+  # 16. IN-ACC-002 (P0 Demo Scenario 6)
+  - scenario_key: IN-ACC-002
+    version: "1.0.0"
+    jurisdiction: "IN"
+    family: messaging_social_identity
+    name: public_profile_impersonation_candidate
+    status: reviewed
+    coverage_mode: known_in_scope
+    p0_demo_slice: true
+    summary: >-
+      A public profile candidate resembling a verified handle or name is surfaced for
+      user confirmation/rejection; ownership is unverified and no accusation is made.
+    relevant_assets:
+      - verified_handle_anchor
+      - declared_social_account
+    relevant_attribute_classes:
+      - public_contact_information
+      - name_and_name_variants_assumed_known
+    observable_signal_types:
+      - public_impersonation_candidate
+    correlated_signal_types:
+      - handle_similarity_candidate
+    user_attested_signal_types:
+      - impersonation_profile_or_message
+    modelled_conditions:
+      - condition_key: impersonation_candidate_observed
+        basis_required: OBSERVED
+    applicability_policy:
+      require_accusation_gate_before_impersonation_claim: true
+      no_probability_without_calibration: true
+    control_keys:
+      - report_impersonation_via_official_platform_and_ncrp
+      - review_messaging_linked_devices_and_2fa_pin
+    source_refs:
+      - https://cybercrime.gov.in/webform/crimecatdes.aspx
+    source_review_date: "2026-11-30"
+    confidence: Medium
+    severity_default: Medium
+    known_limitations: >-
+      Candidate resemblance does not prove impersonation; user review and the accusation gate
+      are required before labelling any profile as impersonating.
+    reviewer_role: security_reviewer
+
+  # 17. IN-DAT-001
+  - scenario_key: IN-DAT-001
+    version: "1.0.0"
+    jurisdiction: "IN"
+    family: public_data_reputation
+    name: public_document_contact_data_exposure
+    status: reviewed
+    coverage_mode: known_in_scope
+    p0_demo_slice: false
+    summary: >-
+      Verified anchor or contact details observed in public documents, web archives, or
+      developer metadata.
+    relevant_assets:
+      - verified_email_anchor
+      - verified_mobile_anchor
+      - verified_domain_anchor
+    relevant_attribute_classes:
+      - public_contact_information
+    observable_signal_types:
+      - public_contact_exposure
+      - public_document_exposure_redacted
+      - domain_metadata_exposure
+    correlated_signal_types: []
+    user_attested_signal_types: []
+    modelled_conditions:
+      - condition_key: public_exposure_observed
+        basis_required: OBSERVED
+    applicability_policy:
+      no_probability_without_calibration: true
+    control_keys:
+      - reduce_public_contact_and_document_exposure
+    source_refs:
+      - https://cybercrime.gov.in/webform/crimecatdes.aspx
+    source_review_date: "2026-11-30"
+    confidence: High
+    severity_default: Medium
+    known_limitations: "Absence in checked public sources does not prove absence elsewhere."
+    reviewer_role: security_reviewer
+
+  # 18. IN-DAT-002
+  - scenario_key: IN-DAT-002
+    version: "1.0.0"
+    jurisdiction: "IN"
+    family: public_data_reputation
+    name: breach_linked_anchor_exposure
+    status: reviewed
+    coverage_mode: known_in_scope
+    p0_demo_slice: false
+    summary: >-
+      Verified email anchor matched in a licensed breach catalogue, indicating potential
+      credential-reuse risk.
+    relevant_assets:
+      - verified_email_anchor
+      - declared_primary_email
+    relevant_attribute_classes:
+      - public_contact_information
+    observable_signal_types:
+      - breach_membership_observed
+    correlated_signal_types: []
+    user_attested_signal_types:
+      - unexpected_account_recovery_alert
+    modelled_conditions:
+      - condition_key: breach_membership_observed
+        basis_required: OBSERVED
+    applicability_policy:
+      no_probability_without_calibration: true
+    control_keys:
+      - rotate_compromised_credentials_and_enable_passkeys
+      - decouple_sms_recovery_to_authenticator_or_passkey
+    source_refs:
+      - https://cybercrime.gov.in/webform/crimecatdes.aspx
+      - https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12898&Mode=0
+    source_review_date: "2026-11-30"
+    confidence: High
+    severity_default: High
+    known_limitations: "Licensed breach catalogues are incomplete; no match does not prove no breach."
+    reviewer_role: security_reviewer
+
+  # 19. IN-EMP-001
+  - scenario_key: IN-EMP-001
+    version: "1.0.0"
+    jurisdiction: "IN"
+    family: employment_marketplace_relationship
+    name: fake_recruitment_task_work_impersonation_surface
+    status: reviewed
+    coverage_mode: known_in_scope
+    p0_demo_slice: false
+    summary: >-
+      Public contact exposure combined with declared payment accounts models susceptibility to
+      fake recruitment, prepaid task-work, and scholarship/internship impersonation scams.
+    relevant_assets:
+      - verified_email_anchor
+      - verified_mobile_anchor
+      - declared_payment_account
+    relevant_attribute_classes:
+      - public_contact_information
+    observable_signal_types:
+      - verified_anchor_exposure
+      - public_contact_exposure
+    correlated_signal_types:
+      - social_engineering_surface_present
+    user_attested_signal_types:
+      - suspicious_payment_request
+      - payment_authorised_under_deception
+    modelled_conditions:
+      - condition_key: exposed_contact_context
+        basis_required: OBSERVED
+    applicability_policy:
+      distinct_from_unauthorised_takeover: true
+      no_probability_without_calibration: true
+    control_keys:
+      - verify_payment_request_out_of_band
+      - report_suspected_fraud_communication_chakshu
+      - use_official_fraud_reporting_channel
+    source_refs:
+      - https://cybercrime.gov.in/webform/crimecatdes.aspx
+      - https://www.npci.org.in/fraud-awareness
+    source_review_date: "2026-11-30"
+    confidence: Medium
+    severity_default: Medium
+    known_limitations: "PHANTOM does not crawl job portals or inspect messaging groups."
+    reviewer_role: security_reviewer
+
+  # 20. IN-REL-001
+  - scenario_key: IN-REL-001
+    version: "1.0.0"
+    jurisdiction: "IN"
+    family: employment_marketplace_relationship
+    name: romance_matrimonial_identity_manipulation_concern
+    status: draft
+    coverage_mode: not_yet_modelled
+    p0_demo_slice: false
+    summary: >-
+      P1 taxonomy placeholder for romance/matrimonial identity manipulation and coercion.
+    relevant_assets:
+      - declared_social_account
+      - declared_payment_account
+    relevant_attribute_classes:
+      - public_contact_information
+    observable_signal_types: []
+    correlated_signal_types: []
+    user_attested_signal_types:
+      - payment_authorised_under_deception
+    modelled_conditions: []
+    applicability_policy:
+      no_probability_without_calibration: true
+    control_keys:
+      - verify_payment_request_out_of_band
+      - use_official_fraud_reporting_channel
+    source_refs:
+      - https://cybercrime.gov.in/webform/crimecatdes.aspx
+    source_review_date: "2026-11-30"
+    confidence: Low
+    severity_default: Medium
+    known_limitations: "P1 scenario expansion; P0 taxonomy and synthetic fixture only."
+    reviewer_role: security_reviewer
+
+  # 21. IN-BIZ-001
+  - scenario_key: IN-BIZ-001
+    version: "1.0.0"
+    jurisdiction: "IN"
+    family: business_professional_identity
+    name: business_email_and_lookalike_domain_exposure
+    status: draft
+    coverage_mode: not_yet_modelled
+    p0_demo_slice: false
+    summary: >-
+      P1 taxonomy placeholder for lookalike company domains and business email exposure.
+    relevant_assets:
+      - verified_domain_anchor
+      - verified_email_anchor
+    relevant_attribute_classes:
+      - public_contact_information
+    observable_signal_types:
+      - domain_metadata_exposure
+    correlated_signal_types: []
+    user_attested_signal_types: []
+    modelled_conditions: []
+    applicability_policy:
+      no_probability_without_calibration: true
+    control_keys:
+      - verify_business_payment_changes_out_of_band
+      - decouple_sms_recovery_to_authenticator_or_passkey
+    source_refs:
+      - https://www.rbi.org.in/scriptS/PublicationsView.aspx?id=23810
+    source_review_date: "2026-11-30"
+    confidence: Low
+    severity_default: Medium
+    known_limitations: "P1 consenting-team scope; PHANTOM does not inspect corporate mailboxes."
+    reviewer_role: security_reviewer
+
+  # 22. IN-BIZ-002
+  - scenario_key: IN-BIZ-002
+    version: "1.0.0"
+    jurisdiction: "IN"
+    family: business_professional_identity
+    name: vendor_employee_impersonation_and_payment_change_control_gap
+    status: draft
+    coverage_mode: not_yet_modelled
+    p0_demo_slice: false
+    summary: >-
+      P1 taxonomy placeholder for vendor/employee impersonation and invoice-redirection control gaps.
+    relevant_assets:
+      - verified_domain_anchor
+      - declared_payment_account
+    relevant_attribute_classes:
+      - public_contact_information
+    observable_signal_types: []
+    correlated_signal_types: []
+    user_attested_signal_types:
+      - suspicious_payment_request
+    modelled_conditions: []
+    applicability_policy:
+      no_probability_without_calibration: true
+    control_keys:
+      - verify_business_payment_changes_out_of_band
+      - use_official_fraud_reporting_channel
+    source_refs:
+      - https://www.npci.org.in/fraud-awareness
+      - https://www.rbi.org.in/scriptS/PublicationsView.aspx?id=23810
+    source_review_date: "2026-11-30"
+    confidence: Low
+    severity_default: Medium
+    known_limitations: "P1 consenting-team scope; PHANTOM does not inspect vendor mailboxes or ERP systems."
+    reviewer_role: security_reviewer
+
+  # 23. IN-PAY-005
+  - scenario_key: IN-PAY-005
+    version: "1.0.0"
+    jurisdiction: "IN"
+    family: digital_payment_manipulation
+    name: fake_investment_trading_sebi_impersonation_fraud
+    status: reviewed
+    coverage_mode: known_in_scope
+    p0_demo_slice: false
+    summary: >-
+      Social-engineering surface for fake investment/trading apps, guaranteed-return schemes,
+      and impersonated SEBI-registered intermediaries inducing authorised transfers.
+    relevant_assets:
+      - declared_payment_account
+      - declared_messaging_account
+      - verified_mobile_anchor
+    relevant_attribute_classes:
+      - public_contact_information
+      - payment_attribute_class_assumed_known
+    observable_signal_types:
+      - public_contact_exposure
+    correlated_signal_types:
+      - social_engineering_surface_present
+    user_attested_signal_types:
+      - suspicious_payment_request
+      - payment_authorised_under_deception
+    modelled_conditions:
+      - condition_key: payment_account_declared
+        basis_required: USER_ATTESTED
+    applicability_policy:
+      never_claim_transaction_visibility_without_integration: true
+      distinct_from_unauthorised_takeover: true
+      no_probability_without_calibration: true
+    control_keys:
+      - verify_sebi_rbi_investment_registration
+      - configure_npci_upi_limits_and_circle_controls
+      - use_official_fraud_reporting_channel
+    source_refs:
+      - https://www.sebi.gov.in/intermediaries.html
+      - https://www.npci.org.in/fraud-awareness
+      - https://www.rbi.org.in/scriptS/PublicationsView.aspx?id=23810
+    source_review_date: "2026-11-30"
+    confidence: Medium
+    severity_default: High
+    known_limitations: "PHANTOM does not monitor trading apps, brokerage accounts, or UPI transactions."
+    reviewer_role: security_reviewer
+
+  # 24. IN-PAY-006
+  - scenario_key: IN-PAY-006
+    version: "1.0.0"
+    jurisdiction: "IN"
+    family: digital_payment_manipulation
+    name: predatory_unauthorised_digital_lending_app_concern
+    status: reviewed
+    coverage_mode: known_in_scope
+    p0_demo_slice: false
+    summary: >-
+      Defensive readiness for predatory or unauthorised instant-loan applications that
+      harvest device contacts or coerce borrowers outside RBI-regulated entities.
+    relevant_assets:
+      - declared_payment_account
+      - verified_mobile_anchor
+    relevant_attribute_classes:
+      - account_dependency_mobile_number
+    observable_signal_types:
+      - certin_advisory_reference
+    correlated_signal_types: []
+    user_attested_signal_types:
+      - suspected_malicious_apk_install
+      - suspicious_payment_request
+    modelled_conditions:
+      - condition_key: payment_account_declared
+        basis_required: USER_ATTESTED
+    applicability_policy:
+      never_claim_device_scan_or_cleanup: true
+      no_probability_without_calibration: true
+    control_keys:
+      - verify_rbi_digital_lending_app_registration
+      - restrict_sideloaded_apks_and_unknown_sources
+      - use_official_fraud_reporting_channel
+    source_refs:
+      - https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12898&Mode=0
+      - https://cybercrime.gov.in/webform/crimecatdes.aspx
+    source_review_date: "2026-11-30"
+    confidence: Medium
+    severity_default: High
+    known_limitations: "PHANTOM does not inspect installed apps or verify NBFC lending agreements."
+    reviewer_role: security_reviewer
+
+  # 25. IN-SOC-004
+  - scenario_key: IN-SOC-004
+    version: "1.0.0"
+    jurisdiction: "IN"
+    family: social_engineering_coercion
+    name: phishing_credential_and_link_lure_surface
+    status: reviewed
+    coverage_mode: known_in_scope
+    p0_demo_slice: false
+    summary: >-
+      Public email/mobile/domain exposure increases surface for phishing and smishing link lures
+      targeting KYC, banking, or delivery accounts.
+    relevant_assets:
+      - verified_email_anchor
+      - verified_mobile_anchor
+      - declared_primary_email
+    relevant_attribute_classes:
+      - public_contact_information
+    observable_signal_types:
+      - verified_anchor_exposure
+      - public_contact_exposure
+    correlated_signal_types:
+      - social_engineering_surface_present
+    user_attested_signal_types:
+      - suspicious_payment_request
+      - unexpected_account_recovery_alert
+    modelled_conditions:
+      - condition_key: exposed_contact_context
+        basis_required: OBSERVED
+    applicability_policy:
+      no_scam_script_or_accusation: true
+      no_probability_without_calibration: true
+    control_keys:
+      - decouple_sms_recovery_to_authenticator_or_passkey
+      - report_suspected_fraud_communication_chakshu
+    source_refs:
+      - https://cybercrime.gov.in/webform/crimecatdes.aspx
+      - https://www.eservices.dot.gov.in/service-list
+    source_review_date: "2026-11-30"
+    confidence: High
+    severity_default: Medium
+    known_limitations: "PHANTOM does not inspect email inboxes or SMS messages."
+    reviewer_role: security_reviewer
+
+  # 26. IN-SOC-005
+  - scenario_key: IN-SOC-005
+    version: "1.0.0"
+    jurisdiction: "IN"
+    family: social_engineering_coercion
+    name: vishing_voice_impersonation_coercion_surface
+    status: reviewed
+    coverage_mode: known_in_scope
+    p0_demo_slice: false
+    summary: >-
+      Verified mobile anchor exposure combined with critical banking/payment declarations models
+      exposure to voice-call (vishing) impersonation of bank staff, telecom operators, or officials.
+    relevant_assets:
+      - verified_mobile_anchor
+      - declared_payment_account
+      - declared_banking_account
+    relevant_attribute_classes:
+      - public_contact_information
+      - telecom_metadata_class_assumed_known
+    observable_signal_types:
+      - verified_anchor_exposure
+    correlated_signal_types:
+      - social_engineering_surface_present
+    user_attested_signal_types:
+      - digital_arrest_or_authority_call
+      - suspicious_payment_request
+    modelled_conditions:
+      - condition_key: verified_mobile_anchor_present
+        basis_required: USER_ATTESTED
+    applicability_policy:
+      no_scam_script_or_accusation: true
+      no_probability_without_calibration: true
+    control_keys:
+      - verify_authority_claims_via_official_channel
+      - verify_payment_request_out_of_band
+      - report_suspected_fraud_communication_chakshu
+    source_refs:
+      - https://cybercrime.gov.in/webform/crimecatdes.aspx
+      - https://www.eservices.dot.gov.in/service-list
+    source_review_date: "2026-11-30"
+    confidence: Medium
+    severity_default: Medium
+    known_limitations: "PHANTOM does not monitor voice calls or caller IDs."
+    reviewer_role: security_reviewer
+
+  # 27. IN-SOC-006
+  - scenario_key: IN-SOC-006
+    version: "1.0.0"
+    jurisdiction: "IN"
+    family: social_engineering_coercion
+    name: synthetic_voice_video_deepfake_impersonation_concern
+    status: reviewed
+    coverage_mode: known_in_scope
+    p0_demo_slice: false
+    summary: >-
+      User-attested concern that an urgent voice or video communication may involve synthetic
+      media (deepfake) impersonation; PHANTOM provides out-of-band verification guidance without
+      issuing any biometric or deepfake verdict.
+    relevant_assets:
+      - verified_mobile_anchor
+      - declared_messaging_account
+      - declared_payment_account
+    relevant_attribute_classes:
+      - public_contact_information
+      - professional_or_family_relationship_context
+    observable_signal_types:
+      - public_contact_exposure
+    correlated_signal_types: []
+    user_attested_signal_types:
+      - digital_arrest_or_authority_call
+      - impersonation_profile_or_message
+      - suspicious_payment_request
+    modelled_conditions:
+      - condition_key: exposed_contact_context
+        basis_required: OBSERVED
+    applicability_policy:
+      never_issue_biometric_deepfake_verdict: true
+      no_scam_script_or_accusation: true
+      no_probability_without_calibration: true
+    control_keys:
+      - verify_voice_video_deepfake_out_of_band
+      - verify_payment_request_out_of_band
+      - use_official_fraud_reporting_channel
+    source_refs:
+      - https://cybercrime.gov.in/Webform/theme/resources/advisories/ADVISORYTAU-ADV-003DigitalArrest06.03.2025.pdf
+      - https://www.rbi.org.in/scriptS/PublicationsView.aspx?id=23810
+    source_review_date: "2026-11-30"
+    confidence: Medium
+    severity_default: Medium
+    known_limitations: >-
+      PHANTOM performs no audio, video, or biometric deepfake detection and never issues a
+      biometric deepfake verdict; always verify urgent requests out-of-band.
+    reviewer_role: security_reviewer
+
+  # 28. IN-TEL-004 (Unauthorised eSIM conversion / MNP port-out abuse)
+  - scenario_key: IN-TEL-004
+    version: "1.0.0"
+    jurisdiction: "IN"
+    family: telecom_number_control
+    name: unauthorised_esim_conversion_or_mnp_port_out
+    status: reviewed
+    coverage_mode: known_in_scope
+    p0_demo_slice: false
+    summary: >-
+      Unauthorised eSIM profile generation or Mobile Number Portability (MNP) port-out can transfer
+      SMS OTP control away from your handset without physical SIM theft.
+    relevant_assets:
+      - verified_mobile_anchor
+      - declared_primary_email
+      - declared_payment_account
+    relevant_attribute_classes:
+      - telecom_metadata_class_assumed_known
+      - government_identifier_class_assumed_known
+    observable_signal_types:
+      - public_contact_exposure
+    correlated_signal_types:
+      - mobile_to_account_dependency_concentration
+    user_attested_signal_types:
+      - unexpected_sim_or_service_loss
+    modelled_conditions:
+      - condition_key: verified_mobile_anchor_present
+        basis_required: USER_ATTESTED
+      - condition_key: multiple_critical_accounts_depend_on_mobile
+        basis_required: MODELLED
+    applicability_policy:
+      never_claim_sim_swap_without_operator_signal: true
+      no_scam_script_or_accusation: true
+      no_probability_without_calibration: true
+    control_keys:
+      - enable_sim_lock_and_operator_port_protection
+      - review_sanchar_saathi_tafcop_connections
+      - decouple_sms_recovery_to_authenticator_or_passkey
+    source_refs:
+      - https://www.eservices.dot.gov.in/service-list
+      - https://trai.gov.in/
+    source_review_date: "2026-11-30"
+    confidence: High
+    severity_default: High
+    known_limitations: >-
+      PHANTOM has no telecom operator or MNP clearinghouse telemetry; loss of signal is user-attested.
+    reviewer_role: security_reviewer
+
+  # 29. IN-PAY-007 (UPI AutoPay / recurring mandate & UPI Circle deception)
+  - scenario_key: IN-PAY-007
+    version: "1.0.0"
+    jurisdiction: "IN"
+    family: digital_payment_manipulation
+    name: upi_autopay_mandate_and_delegation_deception
+    status: reviewed
+    coverage_mode: known_in_scope
+    p0_demo_slice: false
+    summary: >-
+      Deceptive recurring UPI AutoPay mandates or UPI Circle/Lite delegation prompts can authorise
+      ongoing debits under the guise of a one-time verification or refund.
+    relevant_assets:
+      - declared_payment_account
+      - verified_mobile_anchor
+    relevant_attribute_classes:
+      - telecom_metadata_class_assumed_known
+    observable_signal_types:
+      - public_contact_exposure
+    correlated_signal_types: []
+    user_attested_signal_types:
+      - suspicious_payment_request
+    modelled_conditions:
+      - condition_key: declared_payment_account_present
+        basis_required: USER_ATTESTED
+    applicability_policy:
+      never_claim_transaction_visibility_without_integration: true
+      distinct_from_unauthorised_takeover: true
+      no_probability_without_calibration: true
+    control_keys:
+      - review_upi_autopay_and_delegated_mandates
+      - configure_upi_transaction_and_delegation_limits
+      - use_official_fraud_reporting_channel
+    source_refs:
+      - https://www.npci.org.in/what-we-do/upi/faqs
+      - https://www.rbi.org.in/
+    source_review_date: "2026-11-30"
+    confidence: Medium
+    severity_default: High
+    known_limitations: >-
+      PHANTOM cannot inspect UPI mandates or bank transaction feeds without an authorised PSP integration.
+    reviewer_role: security_reviewer
+
+  # 30. IN-IDN-003 (DigiLocker / e-Sign consent-fatigue & fake KYC impersonation)
+  - scenario_key: IN-IDN-003
+    version: "1.0.0"
+    jurisdiction: "IN"
+    family: identity_kyc_misuse
+    name: digilocker_esign_consent_fatigue_kyc_misuse
+    status: reviewed
+    coverage_mode: known_in_scope
+    p0_demo_slice: false
+    summary: >-
+      Fraudulent KYC or document-verification links may pressure users into granting broad
+      DigiLocker or e-Sign consent to unverified third parties.
+    relevant_assets:
+      - verified_mobile_anchor
+      - declared_primary_email
+    relevant_attribute_classes:
+      - government_identifier_class_assumed_known
+      - name_and_name_variants_assumed_known
+    observable_signal_types:
+      - public_document_role
+    correlated_signal_types: []
+    user_attested_signal_types:
+      - unknown_aadhaar_or_kyc_event
+    modelled_conditions:
+      - condition_key: government_identifier_dossier_assumed
+        basis_required: ASSUMED
+    applicability_policy:
+      never_store_aadhaar_or_biometric: true
+      no_scam_script_or_accusation: true
+      no_probability_without_calibration: true
+    control_keys:
+      - verify_digilocker_consent_and_authorized_apps
+      - enable_uidai_biometric_lock_and_vid
+      - use_official_fraud_reporting_channel
+    source_refs:
+      - https://www.digilocker.gov.in/
+      - https://uidai.gov.in/
+    source_review_date: "2026-11-30"
+    confidence: Medium
+    severity_default: Medium
+    known_limitations: >-
+      PHANTOM never accesses DigiLocker or UIDAI records and never stores Aadhaar/PAN numbers.
+    reviewer_role: security_reviewer
+
+  # 31. IN-ACC-003 (WhatsApp / Telegram companion-device QR-link hijacking)
+  - scenario_key: IN-ACC-003
+    version: "1.0.0"
+    jurisdiction: "IN"
+    family: messaging_social_identity
+    name: messaging_companion_device_qr_link_hijacking
+    status: reviewed
+    coverage_mode: known_in_scope
+    p0_demo_slice: false
+    summary: >-
+      Tricking a user into scanning a companion-device QR code or sharing a verification code can
+      grant silent secondary session access to WhatsApp or Telegram.
+    relevant_assets:
+      - declared_messaging_account
+      - verified_mobile_anchor
+    relevant_attribute_classes:
+      - telecom_metadata_class_assumed_known
+    observable_signal_types:
+      - public_contact_exposure
+    correlated_signal_types: []
+    user_attested_signal_types:
+      - unfamiliar_linked_device
+    modelled_conditions:
+      - condition_key: declared_messaging_account_present
+        basis_required: USER_ATTESTED
+    applicability_policy:
+      never_claim_device_scan_or_cleanup: true
+      no_scam_script_or_accusation: true
+      no_probability_without_calibration: true
+    control_keys:
+      - audit_messaging_companion_linked_devices
+      - decouple_sms_recovery_to_authenticator_or_passkey
+    source_refs:
+      - https://www.cert-in.org.in/
+    source_review_date: "2026-11-30"
+    confidence: High
+    severity_default: High
+    known_limitations: >-
+      PHANTOM cannot inspect active WhatsApp or Telegram sessions; linked-device checks are user-performed.
+    reviewer_role: security_reviewer
+
+  # 32. IN-BIZ-003 (MCA/GST public-filing-seeded founder/SME invoice & BEC impersonation)
+  - scenario_key: IN-BIZ-003
+    version: "1.0.0"
+    jurisdiction: "IN"
+    family: business_professional_identity
+    name: public_filing_seeded_founder_invoice_bec_impersonation
+    status: reviewed
+    coverage_mode: known_in_scope
+    p0_demo_slice: false
+    summary: >-
+      Publicly indexed corporate/GST/gazette signatory metadata combined with weak domain DMARC/SPF
+      posture increases susceptibility to targeted invoice-redirection and executive impersonation.
+    relevant_assets:
+      - declared_primary_email
+      - owned_domain
+    relevant_attribute_classes:
+      - public_business_filing_metadata
+      - name_and_name_variants_assumed_known
+    observable_signal_types:
+      - public_document_role
+      - domain_dmarc_gap
+      - domain_spf_gap
+      - lookalike_domain_candidate
+    correlated_signal_types:
+      - dev_metadata_meets_domain_posture
+    user_attested_signal_types:
+      - impersonation_profile_or_message
+    modelled_conditions:
+      - condition_key: public_document_and_domain_posture_gap
+        basis_required: OBSERVED
+    applicability_policy:
+      no_scam_script_or_accusation: true
+      no_probability_without_calibration: true
+    control_keys:
+      - enforce_domain_dmarc_and_dual_invoice_approval
+      - verify_payment_request_out_of_band
+    source_refs:
+      - https://www.cert-in.org.in/
+      - https://www.mca.gov.in/
+    source_review_date: "2026-11-30"
+    confidence: High
+    severity_default: High
+    known_limitations: >-
+      Lookalike domains and public-filing mentions are defensive indicators, not proof of active impersonation.
+    reviewer_role: security_reviewer

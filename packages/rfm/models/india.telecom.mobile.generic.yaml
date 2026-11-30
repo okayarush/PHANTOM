@@ -1,0 +1,69 @@
+model_id: india.telecom.mobile.generic
+version: 1.0.0
+provider_class: telecom_mobile
+status: published
+jurisdiction: IN
+last_verified_at: "2026-11-29"
+review_owner: security-review
+confidence: 0.78
+criticality_class: telecom_number
+source_refs:
+  - source_id: dot-sim-swap-guidelines
+    url: "https://dot.gov.in/"
+    accessed_at: "2026-11-29"
+    notes: "Department of Telecommunications (DoT) public KYC and SIM-replacement regulatory framework."
+  - source_id: sanchar-saathi-portal
+    url: "https://sancharsaathi.gov.in/"
+    accessed_at: "2026-11-29"
+    notes: "DoT Sanchar Saathi public guidance on mobile connection verification and SIM protection."
+routes:
+  - route_id: kyc-assisted-sim-replacement
+    description: "Generic telecom SIM-replacement condition set combining demographic/KYC attributes, operator policy friction, and biometric/in-person verification."
+    conditions:
+      - condition_id: subscriber_identity_knowledge
+        factor_type: knowledge
+        attribute_class: government_identifier
+        required: true
+        evidence_policy: dossier_or_breach_assumption
+        confidence: 0.76
+        notes: "Subscriber KYC identifier class and demographic attributes."
+      - condition_id: subscriber_address_knowledge
+        factor_type: knowledge
+        attribute_class: current_or_previous_address
+        required: true
+        evidence_policy: dossier_or_breach_assumption
+        confidence: 0.75
+        notes: "Registered subscriber address class."
+      - condition_id: operator_sim_cooling_policy
+        factor_type: policy
+        attribute_class: documented_cooling_or_review
+        required: true
+        evidence_policy: public_documentation
+        confidence: 0.8
+        notes: "Documented operator cooling-off period and SMS lock friction after SIM swap."
+      - condition_id: biometric_or_in_person_kyc
+        factor_type: inherence
+        attribute_class: biometric_or_in_person_kyc
+        required: true
+        independence_group: physical_biometric_kyc
+        evidence_policy: public_documentation
+        confidence: 0.8
+        notes: "Biometric or in-person physical verification required under DoT guidelines."
+  - route_id: alternate-contact-metadata-route
+    description: "Generic telecom verification condition set involving alternate contact control and telecom metadata."
+    conditions:
+      - condition_id: telecom_metadata_knowledge
+        factor_type: knowledge
+        attribute_class: telecom_metadata
+        required: true
+        evidence_policy: dossier_or_breach_assumption
+        confidence: 0.72
+        notes: "Recent recharge or operator circle metadata."
+      - condition_id: alternate_contact_possession
+        factor_type: possession
+        attribute_class: alternate_contact_control
+        required: true
+        independence_group: alternate_contact_channel
+        evidence_policy: user_declared_dependency
+        confidence: 0.74
+        notes: "Possession of an alternate registered contact channel."

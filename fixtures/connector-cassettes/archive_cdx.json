@@ -1,0 +1,24 @@
+{
+  "connectorId": "archive_cdx",
+  "recordedAt": "2026-11-15T09:10:00.000Z",
+  "captures": [
+    {
+      "domain": "aarav-demo.invalid",
+      "timestamp": "20250615103000",
+      "observedAt": "2025-06-15T10:30:00.000Z",
+      "original": "https://aarav-demo.invalid/about?utm_source=demo",
+      "statusCode": "200",
+      "mimeType": "text/html",
+      "archiveSource": "wayback_cdx"
+    },
+    {
+      "domain": "aarav-demo.invalid",
+      "timestamp": "20260110081500",
+      "observedAt": "2026-01-10T08:15:00.000Z",
+      "original": "https://aarav-demo.invalid/contact",
+      "statusCode": "200",
+      "mimeType": "text/html",
+      "archiveSource": "wayback_cdx"
+    }
+  ]
+}

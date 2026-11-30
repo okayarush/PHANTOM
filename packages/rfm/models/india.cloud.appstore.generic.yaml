@@ -1,0 +1,45 @@
+model_id: india.cloud.appstore.generic
+version: 1.0.0
+provider_class: cloud_appstore
+status: published
+jurisdiction: IN
+last_verified_at: "2026-11-29"
+review_owner: security-review
+confidence: 0.8
+criticality_class: primary_email_hub
+source_refs:
+  - source_id: apple-account-recovery-docs
+    url: "https://support.apple.com/en-in/118574"
+    accessed_at: "2026-11-29"
+    notes: "Public documentation on cloud/app-store account recovery and trusted phone numbers."
+  - source_id: google-account-2sv-docs
+    url: "https://support.google.com/accounts/answer/185839"
+    accessed_at: "2026-11-29"
+    notes: "Public documentation on multi-factor recovery for cloud ecosystems."
+routes:
+  - route_id: trusted-phone-and-recovery-email-route
+    description: "Generic cloud/app-store recovery condition set requiring trusted phone and recovery email or device approval."
+    conditions:
+      - condition_id: trusted_phone_otp
+        factor_type: possession
+        attribute_class: registered_mobile_control
+        required: true
+        independence_group: mobile_sim_channel
+        evidence_policy: user_declared_dependency
+        confidence: 0.82
+        notes: "Control of trusted phone number."
+      - condition_id: recovery_email_or_device
+        factor_type: possession
+        attribute_class: backup_email_control
+        required: true
+        independence_group: backup_email_channel
+        evidence_policy: user_declared_dependency
+        confidence: 0.78
+        notes: "Control of recovery email or previously signed-in trusted device."
+      - condition_id: account_recovery_delay_policy
+        factor_type: policy
+        attribute_class: documented_cooling_or_review
+        required: true
+        evidence_policy: public_documentation
+        confidence: 0.8
+        notes: "Automated recovery waiting period when trusted device is unavailable."

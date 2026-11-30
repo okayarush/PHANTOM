@@ -1,0 +1,56 @@
+model_id: india.email.primary.generic
+version: 1.0.0
+provider_class: primary_email
+status: published
+jurisdiction: IN
+last_verified_at: "2026-11-29"
+review_owner: security-review
+confidence: 0.84
+criticality_class: primary_email_hub
+source_refs:
+  - source_id: google-account-recovery-docs
+    url: "https://support.google.com/accounts/answer/7682439"
+    accessed_at: "2026-11-29"
+    notes: "Public documentation on primary email recovery channels and possession factors."
+  - source_id: cert-in-email-security
+    url: "https://www.cert-in.org.in/"
+    accessed_at: "2026-11-29"
+    notes: "CERT-In public advisories on account authentication hygiene."
+routes:
+  - route_id: mobile-otp-recovery-route
+    description: "Generic recovery condition set relying on registered mobile number OTP and account profile knowledge."
+    conditions:
+      - condition_id: account_name_knowledge
+        factor_type: knowledge
+        attribute_class: name_and_name_variants
+        required: true
+        evidence_policy: public_or_breach_evidence
+        confidence: 0.85
+        notes: "Account holder name or identifier knowledge."
+      - condition_id: registered_mobile_otp
+        factor_type: possession
+        attribute_class: registered_mobile_control
+        required: true
+        independence_group: mobile_sim_channel
+        evidence_policy: user_declared_dependency
+        confidence: 0.85
+        notes: "Possession of the registered mobile number receiving recovery OTP."
+  - route_id: backup-email-and-passkey-route
+    description: "Generic recovery condition set relying on independent backup email and hardware/app authenticator."
+    conditions:
+      - condition_id: backup_email_possession
+        factor_type: possession
+        attribute_class: backup_email_control
+        required: true
+        independence_group: backup_email_channel
+        evidence_policy: user_declared_dependency
+        confidence: 0.82
+        notes: "Control of a separate backup email inbox."
+      - condition_id: authenticator_or_passkey
+        factor_type: possession
+        attribute_class: authenticator_or_passkey_control
+        required: true
+        independence_group: hardware_or_app_authenticator
+        evidence_policy: user_attested_defence
+        confidence: 0.88
+        notes: "Control of an independent authenticator app or FIDO2 passkey."

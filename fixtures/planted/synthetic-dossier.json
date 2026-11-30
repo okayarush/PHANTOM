@@ -1,0 +1,37 @@
+{
+  "fixtureId": "synthetic_dossier_v2",
+  "scenario": "india_synthetic_dossier_exposure",
+  "notice": "Modelled records, not observations. They describe what is commonly true of Indian identity footprints so PHANTOM can reason about it; they are never presented as something found about a person.",
+  "observations": [
+    {
+      "id": "obs_synth_callerid_01",
+      "sourceClass": "synthetic_caller_id_model",
+      "sourceUri": "https://www.truecaller.com/#illustrative-caller-id-model",
+      "observedAt": "2026-11-12T00:00:00.000Z",
+      "temporalPrecision": "window",
+      "contentType": "text/plain",
+      "safeToFetchAgain": false,
+      "rawText": "Modelled record (synthetic): crowd-sourced caller-ID apps such as Truecaller commonly display a name for an Indian mobile number. PHANTOM assumes +91-90000-00001 would be shown to callers as \"Aarav Mehta\". This is an assumption about the ecosystem, not a lookup.",
+      "metadata": {
+        "title": "Caller-ID name exposure (modelled)",
+        "attributeClasses": "name_variants,telecom_metadata_class",
+        "syntheticScenario": "telecom_number_control"
+      }
+    },
+    {
+      "id": "obs_synth_location_02",
+      "sourceClass": "synthetic_dossier_listing",
+      "sourceUri": "https://www.linkedin.com/#illustrative-attribute-model",
+      "observedAt": "2026-11-12T00:00:00.000Z",
+      "temporalPrecision": "window",
+      "contentType": "text/plain",
+      "safeToFetchAgain": false,
+      "rawText": "Modelled record (synthetic): combining a public professional profile with event listings typically reveals name, employer, role and city. PHANTOM assumes these attributes are available together for this identity.",
+      "metadata": {
+        "title": "Name, employer and city available together (modelled)",
+        "attributeClasses": "name_variants,address_class,employer_class",
+        "syntheticScenario": "india_dossier_baseline"
+      }
+    }
+  ]
+}

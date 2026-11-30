@@ -1,0 +1,33 @@
+model_id: india.commerce.generic
+version: 1.0.0
+provider_class: ecommerce_account
+status: published
+jurisdiction: IN
+last_verified_at: "2026-11-29"
+review_owner: security-review
+confidence: 0.75
+criticality_class: commerce
+source_refs:
+  - source_id: meity-ecommerce-consumer-protection
+    url: "https://www.meity.gov.in/"
+    accessed_at: "2026-11-29"
+    notes: "MeitY public digital commerce and authentication guidance."
+routes:
+  - route_id: mobile-otp-commerce-login
+    description: "Generic e-commerce login/recovery condition set using mobile OTP and delivery address context."
+    conditions:
+      - condition_id: registered_mobile_otp
+        factor_type: possession
+        attribute_class: registered_mobile_control
+        required: true
+        independence_group: mobile_sim_channel
+        evidence_policy: user_declared_dependency
+        confidence: 0.78
+        notes: "Possession of the registered mobile number for OTP login."
+      - condition_id: delivery_address_knowledge
+        factor_type: knowledge
+        attribute_class: current_or_previous_address
+        required: false
+        evidence_policy: dossier_or_breach_assumption
+        confidence: 0.72
+        notes: "Order/delivery address knowledge used in support verification."
