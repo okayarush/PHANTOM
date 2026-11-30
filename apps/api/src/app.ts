@@ -93,7 +93,15 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyIn
       });
     }
 
-    safeLogger.error({ requestId, code: "INTERNAL_ERROR" }, "Unhandled internal error");
+    // Classify without logging the message (which may carry user data): error class
+    // name plus a Postgres SQLSTATE / Node error code when it is a bare code token.
+    const rawCode = (error as { code?: unknown }).code;
+    const errorCode =
+      typeof rawCode === "string" && /^[A-Z0-9_]{2,40}$/.test(rawCode) ? rawCode : undefined;
+    safeLogger.error(
+      { requestId, code: "INTERNAL_ERROR", errorName: error instanceof Error ? error.name : typeof error, errorCode },
+      "Unhandled internal error"
+    );
     return reply.code(500).send({
       error: {
         code: "INTERNAL_ERROR",

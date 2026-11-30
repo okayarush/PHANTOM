@@ -7,4 +7,7 @@ cdk.out/
 *.log
 .DS_Store
 video/
+.vercel/
 
+.vercel
+.env*

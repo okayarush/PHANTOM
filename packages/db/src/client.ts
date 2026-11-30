@@ -15,8 +15,10 @@ export function createPgPool(connectionString?: string): pg.Pool {
     process.env["DATABASE_SSL"] === "true" ||
     process.env["PGSSLMODE"] === "require" ||
     url.includes("sslmode=require");
+  const maxConnections = Number(process.env["PG_POOL_MAX"] ?? 5);
   return new Pool({
     connectionString: url,
+    max: Number.isFinite(maxConnections) && maxConnections > 0 ? maxConnections : 5,
     ...(useSsl
       ? {
           ssl: {

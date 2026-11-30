@@ -1,0 +1,223 @@
+%PDF-1.4
+%PHANTOM
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Length 4318 >>
+stream
+0.035 0.035 0.040 rg
+0 0 595 842 re f
+0.970 0.200 0.270 rg
+BT /F2 8 Tf 1 0 0 1 42 803 Tm (PHANTOM  /  TECHFEST AWS HACKATHON - ROUND 1) Tj ET
+0.240 0.210 0.220 RG 1 w 42 785 m 553 785 l S
+0.240 0.210 0.220 RG 1 w 42 35 m 553 35 l S
+0.690 0.670 0.670 rg
+BT /F1 7 Tf 1 0 0 1 42 18 Tm (DIGITAL IDENTITY INTELLIGENCE FOR INDIA) Tj ET
+0.690 0.670 0.670 rg
+BT /F2 7 Tf 1 0 0 1 520 18 Tm (01 / 02) Tj ET
+0.970 0.200 0.270 rg
+BT /F2 8 Tf 1 0 0 1 42 757 Tm (02 - BUILD SUMMARY / DEVELOPMENT & ARCHITECTURE) Tj ET
+0.950 0.940 0.930 rg
+BT /F2 34 Tf 1 0 0 1 42 698 Tm (Build summary) Tj ET
+0.690 0.670 0.670 rg
+BT /F1 12 Tf 1 0 0 1 42 673 Tm (The actual development process, application structure and verified cloud) Tj ET
+0.690 0.670 0.670 rg
+BT /F1 12 Tf 1 0 0 1 42 657 Tm (integrations.) Tj ET
+0.970 0.200 0.270 rg
+BT /F2 8 Tf 1 0 0 1 42 624 Tm (DEVELOPMENT PROCESS) Tj ET
+0.075 0.070 0.075 rg
+42 551 511 57 re f
+0.240 0.210 0.220 RG 0.7 w 42 551 511 57 re S
+0.970 0.200 0.270 rg
+BT /F2 8 Tf 1 0 0 1 55 590 Tm (01 / DEFINE) Tj ET
+0.820 0.800 0.790 rg
+BT /F1 8.6 Tf 1 0 0 1 190 589.4 Tm (India-first product requirements and N1-N16) Tj ET
+0.820 0.800 0.790 rg
+BT /F1 8.6 Tf 1 0 0 1 190 577.4 Tm (privacy/safety constraints.) Tj ET
+0.075 0.070 0.075 rg
+42 482 511 57 re f
+0.240 0.210 0.220 RG 0.7 w 42 482 511 57 re S
+0.970 0.200 0.270 rg
+BT /F2 8 Tf 1 0 0 1 55 521 Tm (02 / BUILD) Tj ET
+0.820 0.800 0.790 rg
+BT /F1 8.6 Tf 1 0 0 1 190 520.4 Tm (React web app, Fastify API, identity graph,) Tj ET
+0.820 0.800 0.790 rg
+BT /F1 8.6 Tf 1 0 0 1 190 508.4 Tm (evidence and deterministic analysis.) Tj ET
+0.075 0.070 0.075 rg
+42 413 511 57 re f
+0.240 0.210 0.220 RG 0.7 w 42 413 511 57 re S
+0.970 0.200 0.270 rg
+BT /F2 8 Tf 1 0 0 1 55 452 Tm (03 / INTEGRATE) Tj ET
+0.820 0.800 0.790 rg
+BT /F1 8.6 Tf 1 0 0 1 190 451.4 Tm (AWS SDK v3 integrations with consent, workspace-) Tj ET
+0.820 0.800 0.790 rg
+BT /F1 8.6 Tf 1 0 0 1 190 439.4 Tm (scope and export-sanitisation controls as) Tj ET
+0.820 0.800 0.790 rg
+BT /F1 8.6 Tf 1 0 0 1 190 427.4 Tm (applicable.) Tj ET
+0.075 0.070 0.075 rg
+42 344 511 57 re f
+0.240 0.210 0.220 RG 0.7 w 42 344 511 57 re S
+0.970 0.200 0.270 rg
+BT /F2 8 Tf 1 0 0 1 55 383 Tm (04 / VERIFY) Tj ET
+0.820 0.800 0.790 rg
+BT /F1 8.6 Tf 1 0 0 1 190 382.4 Tm (Automated tests, live AWS calls, API) Tj ET
+0.820 0.800 0.790 rg
+BT /F1 8.6 Tf 1 0 0 1 190 370.4 Tm (archive/retrieval and telemetry checks.) Tj ET
+0.970 0.200 0.270 rg
+BT /F2 8 Tf 1 0 0 1 42 298 Tm (APPLICATION ARCHITECTURE) Tj ET
+0.075 0.070 0.075 rg
+42 194 144 87 re f
+0.240 0.210 0.220 RG 0.7 w 42 194 144 87 re S
+0.970 0.200 0.270 rg
+BT /F2 8 Tf 1 0 0 1 53 260 Tm (WEB APP) Tj ET
+0.950 0.940 0.930 rg
+BT /F1 8.2 Tf 1 0 0 1 53 242.8 Tm (React 19 + Vite) Tj ET
+0.950 0.940 0.930 rg
+BT /F1 8.2 Tf 1 0 0 1 53 230.8 Tm (Identity map,) Tj ET
+0.950 0.940 0.930 rg
+BT /F1 8.2 Tf 1 0 0 1 53 218.8 Tm (analysis, defence) Tj ET
+0.075 0.070 0.075 rg
+226 194 158 87 re f
+0.240 0.210 0.220 RG 0.7 w 226 194 158 87 re S
+0.970 0.200 0.270 rg
+BT /F2 8 Tf 1 0 0 1 238 260 Tm (FASTIFY API) Tj ET
+0.950 0.940 0.930 rg
+BT /F1 8.2 Tf 1 0 0 1 238 242.8 Tm (Consent, workspaces,) Tj ET
+0.950 0.940 0.930 rg
+BT /F1 8.2 Tf 1 0 0 1 238 230.8 Tm (evidence) Tj ET
+0.950 0.940 0.930 rg
+BT /F1 8.2 Tf 1 0 0 1 238 218.8 Tm (Deterministic) Tj ET
+0.950 0.940 0.930 rg
+BT /F1 8.2 Tf 1 0 0 1 238 206.8 Tm (intelligence) Tj ET
+0.075 0.070 0.075 rg
+424 194 129 87 re f
+0.240 0.210 0.220 RG 0.7 w 424 194 129 87 re S
+0.970 0.200 0.270 rg
+BT /F2 7.5 Tf 1 0 0 1 436 260.5 Tm (REDACTION GATE) Tj ET
+0.950 0.940 0.930 rg
+BT /F1 8.2 Tf 1 0 0 1 436 239.8 Tm (Sanitise before) Tj ET
+0.950 0.940 0.930 rg
+BT /F1 8.2 Tf 1 0 0 1 436 227.8 Tm (cloud export/logs) Tj ET
+0.970 0.200 0.270 RG 1.6 w 186 239 m 226 239 l S
+0.970 0.200 0.270 RG 1.6 w 384 239 m 424 239 l S
+0.820 0.800 0.790 rg
+BT /F1 9 Tf 1 0 0 1 42 158 Tm (Cloud calls from the API: redacted reports to S3; sanitised telemetry to) Tj ET
+0.820 0.800 0.790 rg
+BT /F1 9 Tf 1 0 0 1 42 144 Tm (CloudWatch; optional consent-gated explanations via Bedrock. STS verifies caller) Tj ET
+0.820 0.800 0.790 rg
+BT /F1 9 Tf 1 0 0 1 42 130 Tm (identity. Public hosting infrastructure is not represented as deployed.) Tj ET
+0.690 0.670 0.670 rg
+BT /F2 7.5 Tf 1 0 0 1 42 64.5 Tm (DETERMINISTIC ANALYSIS REMAINS AUTHORITATIVE; AI EXPLAINS VALIDATED RESULTS.) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 3282 >>
+stream
+0.035 0.035 0.040 rg
+0 0 595 842 re f
+0.970 0.200 0.270 rg
+BT /F2 8 Tf 1 0 0 1 42 803 Tm (PHANTOM  /  TECHFEST AWS HACKATHON - ROUND 1) Tj ET
+0.240 0.210 0.220 RG 1 w 42 785 m 553 785 l S
+0.240 0.210 0.220 RG 1 w 42 35 m 553 35 l S
+0.690 0.670 0.670 rg
+BT /F1 7 Tf 1 0 0 1 42 18 Tm (DIGITAL IDENTITY INTELLIGENCE FOR INDIA) Tj ET
+0.690 0.670 0.670 rg
+BT /F2 7 Tf 1 0 0 1 520 18 Tm (02 / 02) Tj ET
+0.970 0.200 0.270 rg
+BT /F2 8 Tf 1 0 0 1 42 757 Tm (BUILD SUMMARY / AWS & VERIFICATION) Tj ET
+0.950 0.940 0.930 rg
+BT /F2 28 Tf 1 0 0 1 42 703 Tm (AWS integrations) Tj ET
+0.970 0.200 0.270 rg
+BT /F2 8 Tf 1 0 0 1 42 687 Tm (LIVE-VERIFIED  /  30 NOVEMBER 2026  /  AP-SOUTHEAST-2 \(SYDNEY\)) Tj ET
+0.075 0.070 0.075 rg
+42 549 511 111 re f
+0.240 0.210 0.220 RG 0.7 w 42 549 511 111 re S
+0.970 0.200 0.270 rg
+BT /F2 9 Tf 1 0 0 1 55 639 Tm (AMAZON S3) Tj ET
+0.950 0.940 0.930 rg
+BT /F1 9.2 Tf 1 0 0 1 55 615.8 Tm (Report upload, list, retrieval; delete and bucket checks also passed.) Tj ET
+0.690 0.670 0.670 rg
+BT /F1 8.2 Tf 1 0 0 1 55 574.8 Tm (Private bucket; all Block Public Access on; ACLs disabled; AES256.) Tj ET
+0.075 0.070 0.075 rg
+42 421 511 111 re f
+0.240 0.210 0.220 RG 0.7 w 42 421 511 111 re S
+0.970 0.200 0.270 rg
+BT /F2 9 Tf 1 0 0 1 55 511 Tm (CLOUDWATCH LOGS) Tj ET
+0.950 0.940 0.930 rg
+BT /F1 9.2 Tf 1 0 0 1 55 487.8 Tm (Structured event emit and readback passed.) Tj ET
+0.690 0.670 0.670 rg
+BT /F1 8.2 Tf 1 0 0 1 55 446.8 Tm (/phantom/application-events; 14-day retention; Aadhaar-like test value redacted.) Tj ET
+0.075 0.070 0.075 rg
+42 293 511 111 re f
+0.240 0.210 0.220 RG 0.7 w 42 293 511 111 re S
+0.970 0.200 0.270 rg
+BT /F2 9 Tf 1 0 0 1 55 383 Tm (AMAZON BEDROCK) Tj ET
+0.950 0.940 0.930 rg
+BT /F1 9.2 Tf 1 0 0 1 55 359.8 Tm (Converse inference with amazon.nova-micro-v1:0 passed.) Tj ET
+0.690 0.670 0.670 rg
+BT /F1 8.2 Tf 1 0 0 1 55 318.8 Tm (Optional consent gate; schema-valid response; general status endpoint does not) Tj ET
+0.690 0.670 0.670 rg
+BT /F1 8.2 Tf 1 0 0 1 55 306.8 Tm (probe Bedrock.) Tj ET
+0.970 0.200 0.270 rg
+BT /F2 8 Tf 1 0 0 1 42 250 Tm (TEST & DEMO RECORD) Tj ET
+0.075 0.070 0.075 rg
+42 158 244 78 re f
+0.240 0.210 0.220 RG 0.7 w 42 158 244 78 re S
+0.950 0.940 0.930 rg
+BT /F2 11 Tf 1 0 0 1 56 211 Tm (74 PASSED  /  1 SKIPPED) Tj ET
+0.690 0.670 0.670 rg
+BT /F1 8.5 Tf 1 0 0 1 56 190.5 Tm (Reported by the project test run.) Tj ET
+0.075 0.070 0.075 rg
+300 158 253 78 re f
+0.240 0.210 0.220 RG 0.7 w 300 158 253 78 re S
+0.950 0.940 0.930 rg
+BT /F2 9 Tf 1 0 0 1 314 213 Tm (END-TO-END CLOUD FLOW) Tj ET
+0.690 0.670 0.670 rg
+BT /F1 8.5 Tf 1 0 0 1 314 190.5 Tm (S3 archive/retrieve and CloudWatch) Tj ET
+0.690 0.670 0.670 rg
+BT /F1 8.5 Tf 1 0 0 1 314 178.5 Tm (emit/readback reported successful.) Tj ET
+0.970 0.200 0.270 rg
+BT /F2 8 Tf 1 0 0 1 42 119 Tm (CLAIMS BOUNDARY) Tj ET
+0.100 0.045 0.055 rg
+42 48 511 57 re f
+0.430 0.150 0.180 RG 0.7 w 42 48 511 57 re S
+0.950 0.940 0.930 rg
+BT /F1 8.5 Tf 1 0 0 1 54 85.5 Tm (Sydney is the verified AWS region; Mumbai was denied by project policy. AWS) Tj ET
+0.950 0.940 0.930 rg
+BT /F1 8.5 Tf 1 0 0 1 54 73.5 Tm (integrations are not public app hosting. No verified public prototype URL or) Tj ET
+0.950 0.940 0.930 rg
+BT /F1 8.5 Tf 1 0 0 1 54 61.5 Tm (final video is present in the current handoff.) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000018 00000 n 
+0000000067 00000 n 
+0000000130 00000 n 
+0000000200 00000 n 
+0000000275 00000 n 
+0000004645 00000 n 
+0000004781 00000 n 
+0000008115 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+8251
+%%EOF

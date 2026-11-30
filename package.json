@@ -19,11 +19,13 @@
     "verify:release": "tsx scripts/verify-release-gates.ts",
     "seed:demo": "tsx scripts/seed-demo.ts",
     "reset:demo": "tsx scripts/reset-demo.ts",
+    "db:bootstrap": "tsx scripts/bootstrap-prod-db.ts",
     "worker": "npm --workspace @phantom/workers run start",
     "demo:stage3": "node --import tsx/esm scripts/stage-3-demo.ts",
     "dev:demo": "tsx scripts/dev-demo-server.ts",
     "web:dev": "npm --prefix apps/web run dev",
     "web:build": "npm --prefix apps/web run build",
+    "build:api": "node scripts/build-vercel-api.mjs",
     "web:test": "npm --prefix apps/web run test"
   },
   "dependencies": {
@@ -35,6 +37,7 @@
     "@fastify/cors": "^10.0.1",
     "@fastify/helmet": "^13.0.1",
     "@fastify/rate-limit": "^10.2.2",
+    "@vercel/oidc-aws-credentials-provider": "^3.3.22",
     "drizzle-orm": "^0.39.0",
     "fastify": "^5.2.1",
     "pg": "^8.13.3",
@@ -47,6 +50,7 @@
     "@types/pg": "^8.11.11",
     "aws-cdk-lib": "^2.180.0",
     "constructs": "^10.4.2",
+    "esbuild": "^0.28.2",
     "tsx": "^4.19.3",
     "typescript": "^5.7.3",
     "vitest": "^3.0.6"

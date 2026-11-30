@@ -1,0 +1,236 @@
+%PDF-1.4
+%PHANTOM
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Length 4705 >>
+stream
+0.035 0.035 0.040 rg
+0 0 595 842 re f
+0.970 0.200 0.270 rg
+BT /F2 8 Tf 1 0 0 1 42 803 Tm (PHANTOM  /  TECHFEST AWS HACKATHON - ROUND 1) Tj ET
+0.240 0.210 0.220 RG 1 w 42 785 m 553 785 l S
+0.240 0.210 0.220 RG 1 w 42 35 m 553 35 l S
+0.690 0.670 0.670 rg
+BT /F1 7 Tf 1 0 0 1 42 18 Tm (DIGITAL IDENTITY INTELLIGENCE FOR INDIA) Tj ET
+0.690 0.670 0.670 rg
+BT /F2 7 Tf 1 0 0 1 520 18 Tm (01 / 02) Tj ET
+0.970 0.200 0.270 rg
+BT /F2 8 Tf 1 0 0 1 42 757 Tm (01 - IDEA BRIEF) Tj ET
+0.950 0.940 0.930 rg
+BT /F2 48 Tf 1 0 0 1 42 683 Tm (PHANTOM) Tj ET
+0.950 0.940 0.930 rg
+BT /F1 24 Tf 1 0 0 1 44 648 Tm (See the connections.) Tj ET
+0.970 0.200 0.270 rg
+BT /F2 24 Tf 1 0 0 1 44 617 Tm (Strengthen what matters.) Tj ET
+0.810 0.790 0.780 rg
+BT /F1 12 Tf 1 0 0 1 44 584 Tm (A privacy-first way to understand how fragments of a digital identity can) Tj ET
+0.810 0.790 0.780 rg
+BT /F1 12 Tf 1 0 0 1 44 567 Tm (combine - and what to protect first.) Tj ET
+0.075 0.070 0.075 rg
+42 371 511 164 re f
+0.240 0.210 0.220 RG 0.7 w 42 371 511 164 re S
+0.470 0.180 0.210 RG 1.5 w 103 477 m 304 452 l S
+0.470 0.180 0.210 RG 1.5 w 168 414 m 304 452 l S
+0.470 0.180 0.210 RG 1.5 w 304 452 m 432 492 l S
+0.470 0.180 0.210 RG 1.5 w 304 452 m 492 421 l S
+0.085 0.055 0.060 rg
+353 452 m 353 479.06195275 331.06195275 501 304 501 c 276.93804725 501 255 479.06195275 255 452 c 255 424.93804725 276.93804725 403 304 403 c 331.06195275 403 353 424.93804725 353 452 c f
+0.180 0.055 0.070 rg
+334 452 m 334 468.5685425 320.5685425 482 304 482 c 287.4314575 482 274 468.5685425 274 452 c 274 435.4314575 287.4314575 422 304 422 c 320.5685425 422 334 435.4314575 334 452 c f
+0.970 0.200 0.270 rg
+310 452 m 310 455.3137085 307.3137085 458 304 458 c 300.6862915 458 298 455.3137085 298 452 c 298 448.6862915 300.6862915 446 304 446 c 307.3137085 446 310 448.6862915 310 452 c f
+0.970 0.200 0.270 rg
+108 477 m 108 479.76142375 105.76142375 482 103 482 c 100.23857625 482 98 479.76142375 98 477 c 98 474.23857625 100.23857625 472 103 472 c 105.76142375 472 108 474.23857625 108 477 c f
+0.690 0.670 0.670 rg
+BT /F2 7 Tf 1 0 0 1 83 460 Tm (EMAIL) Tj ET
+0.970 0.200 0.270 rg
+173 414 m 173 416.76142375 170.76142375 419 168 419 c 165.23857625 419 163 416.76142375 163 414 c 163 411.23857625 165.23857625 409 168 409 c 170.76142375 409 173 411.23857625 173 414 c f
+0.690 0.670 0.670 rg
+BT /F2 7 Tf 1 0 0 1 148 397 Tm (PHONE) Tj ET
+0.970 0.200 0.270 rg
+309 452 m 309 454.76142375 306.76142375 457 304 457 c 301.23857625 457 299 454.76142375 299 452 c 299 449.23857625 301.23857625 447 304 447 c 306.76142375 447 309 449.23857625 309 452 c f
+0.690 0.670 0.670 rg
+BT /F2 7 Tf 1 0 0 1 284 435 Tm (YOU) Tj ET
+0.870 0.690 0.450 rg
+437 492 m 437 494.76142375 434.76142375 497 432 497 c 429.23857625 497 427 494.76142375 427 492 c 427 489.23857625 429.23857625 487 432 487 c 434.76142375 487 437 489.23857625 437 492 c f
+0.690 0.670 0.670 rg
+BT /F2 7 Tf 1 0 0 1 412 475 Tm (PUBLIC) Tj ET
+0.970 0.200 0.270 rg
+497 421 m 497 423.76142375 494.76142375 426 492 426 c 489.23857625 426 487 423.76142375 487 421 c 487 418.23857625 489.23857625 416 492 416 c 494.76142375 416 497 418.23857625 497 421 c f
+0.690 0.670 0.670 rg
+BT /F2 7 Tf 1 0 0 1 472 404 Tm (SERVICES) Tj ET
+0.550 0.500 0.510 rg
+BT /F2 7 Tf 1 0 0 1 60 383 Tm (OBSERVATIONS  ->  CONNECTIONS  ->  DEFENSIVE ACTION) Tj ET
+0.080 0.055 0.060 rg
+42 277 511 74 re f
+0.400 0.140 0.170 RG 0.7 w 42 277 511 74 re S
+0.970 0.200 0.270 rg
+42 277 3 74 re f
+0.950 0.940 0.930 rg
+BT /F2 13 Tf 1 0 0 1 59 321 Tm (The risk often is not one exposed account. It is what the) Tj ET
+0.950 0.940 0.930 rg
+BT /F2 13 Tf 1 0 0 1 59 303 Tm (connections between accounts could enable.) Tj ET
+0.970 0.200 0.270 rg
+BT /F2 8 Tf 1 0 0 1 42 244 Tm (THE PROBLEM) Tj ET
+0.820 0.800 0.790 rg
+BT /F1 9.5 Tf 1 0 0 1 42 222.5 Tm (People see scattered alerts about email, phone numbers and profiles, but rarely) Tj ET
+0.820 0.800 0.790 rg
+BT /F1 9.5 Tf 1 0 0 1 42 208.5 Tm (a clear explanation of how those pieces connect to account recovery and) Tj ET
+0.820 0.800 0.790 rg
+BT /F1 9.5 Tf 1 0 0 1 42 194.5 Tm (resilience. This is especially relevant in India, where mobile numbers are) Tj ET
+0.820 0.800 0.790 rg
+BT /F1 9.5 Tf 1 0 0 1 42 180.5 Tm (closely tied to identity and digital services.) Tj ET
+0.970 0.200 0.270 rg
+BT /F2 8 Tf 1 0 0 1 42 124 Tm (THE SOLUTION) Tj ET
+0.820 0.800 0.790 rg
+BT /F1 9.5 Tf 1 0 0 1 42 102.5 Tm (PHANTOM maps supported identity anchors, connects evidence in an explainable) Tj ET
+0.820 0.800 0.790 rg
+BT /F1 9.5 Tf 1 0 0 1 42 88.5 Tm (graph, analyses combinations that could affect account resilience, and) Tj ET
+0.820 0.800 0.790 rg
+BT /F1 9.5 Tf 1 0 0 1 42 74.5 Tm (prioritises practical defensive actions.) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 4546 >>
+stream
+0.035 0.035 0.040 rg
+0 0 595 842 re f
+0.970 0.200 0.270 rg
+BT /F2 8 Tf 1 0 0 1 42 803 Tm (PHANTOM  /  TECHFEST AWS HACKATHON - ROUND 1) Tj ET
+0.240 0.210 0.220 RG 1 w 42 785 m 553 785 l S
+0.240 0.210 0.220 RG 1 w 42 35 m 553 35 l S
+0.690 0.670 0.670 rg
+BT /F1 7 Tf 1 0 0 1 42 18 Tm (DIGITAL IDENTITY INTELLIGENCE FOR INDIA) Tj ET
+0.690 0.670 0.670 rg
+BT /F2 7 Tf 1 0 0 1 520 18 Tm (02 / 02) Tj ET
+0.970 0.200 0.270 rg
+BT /F2 8 Tf 1 0 0 1 42 757 Tm (IDEA BRIEF / INNOVATION & TRUST) Tj ET
+0.950 0.940 0.930 rg
+BT /F2 29 Tf 1 0 0 1 42 702 Tm (From signals to) Tj ET
+0.970 0.200 0.270 rg
+BT /F2 29 Tf 1 0 0 1 42 668 Tm (a clear next step.) Tj ET
+0.970 0.200 0.270 rg
+BT /F2 8 Tf 1 0 0 1 42 631 Tm (HOW IT WORKS) Tj ET
+0.075 0.070 0.075 rg
+42 518 119 98 re f
+0.240 0.210 0.220 RG 0.7 w 42 518 119 98 re S
+0.970 0.200 0.270 rg
+BT /F2 8 Tf 1 0 0 1 52 596 Tm (01) Tj ET
+0.950 0.940 0.930 rg
+BT /F2 8 Tf 1 0 0 1 52 577 Tm (CONSENT) Tj ET
+0.690 0.670 0.670 rg
+BT /F1 8 Tf 1 0 0 1 52 558 Tm (Choose anchors and) Tj ET
+0.690 0.670 0.670 rg
+BT /F1 8 Tf 1 0 0 1 52 547 Tm (permitted sources.) Tj ET
+0.075 0.070 0.075 rg
+172 518 119 98 re f
+0.240 0.210 0.220 RG 0.7 w 172 518 119 98 re S
+0.970 0.200 0.270 rg
+BT /F2 8 Tf 1 0 0 1 182 596 Tm (02) Tj ET
+0.950 0.940 0.930 rg
+BT /F2 8 Tf 1 0 0 1 182 577 Tm (DISCOVER) Tj ET
+0.690 0.670 0.670 rg
+BT /F1 8 Tf 1 0 0 1 182 558 Tm (Check supported) Tj ET
+0.690 0.670 0.670 rg
+BT /F1 8 Tf 1 0 0 1 182 547 Tm (public sources.) Tj ET
+0.075 0.070 0.075 rg
+302 518 119 98 re f
+0.240 0.210 0.220 RG 0.7 w 302 518 119 98 re S
+0.970 0.200 0.270 rg
+BT /F2 8 Tf 1 0 0 1 312 596 Tm (03) Tj ET
+0.950 0.940 0.930 rg
+BT /F2 8 Tf 1 0 0 1 312 577 Tm (CONNECT) Tj ET
+0.690 0.670 0.670 rg
+BT /F1 8 Tf 1 0 0 1 312 558 Tm (Show links,) Tj ET
+0.690 0.670 0.670 rg
+BT /F1 8 Tf 1 0 0 1 312 547 Tm (evidence and) Tj ET
+0.690 0.670 0.670 rg
+BT /F1 8 Tf 1 0 0 1 312 536 Tm (provenance.) Tj ET
+0.075 0.070 0.075 rg
+432 518 119 98 re f
+0.240 0.210 0.220 RG 0.7 w 432 518 119 98 re S
+0.970 0.200 0.270 rg
+BT /F2 8 Tf 1 0 0 1 442 596 Tm (04) Tj ET
+0.950 0.940 0.930 rg
+BT /F2 8 Tf 1 0 0 1 442 577 Tm (DEFEND) Tj ET
+0.690 0.670 0.670 rg
+BT /F1 8 Tf 1 0 0 1 442 558 Tm (Prioritise actions) Tj ET
+0.690 0.670 0.670 rg
+BT /F1 8 Tf 1 0 0 1 442 547 Tm (the user controls.) Tj ET
+0.970 0.200 0.270 rg
+BT /F2 8 Tf 1 0 0 1 42 475 Tm (WHAT IS INNOVATIVE) Tj ET
+0.820 0.800 0.790 rg
+BT /F1 9.5 Tf 1 0 0 1 42 452.5 Tm (PHANTOM moves beyond isolated breach matches to correlation and recovery) Tj ET
+0.820 0.800 0.790 rg
+BT /F1 9.5 Tf 1 0 0 1 42 438.5 Tm (resilience: it explains how separate information may combine. A deterministic) Tj ET
+0.820 0.800 0.790 rg
+BT /F1 9.5 Tf 1 0 0 1 42 424.5 Tm (engine produces findings and priorities. An optional AI companion explains) Tj ET
+0.820 0.800 0.790 rg
+BT /F1 9.5 Tf 1 0 0 1 42 410.5 Tm (validated results without inventing evidence or changing confidence.) Tj ET
+0.970 0.200 0.270 rg
+BT /F2 8 Tf 1 0 0 1 42 338 Tm (WHY INDIA) Tj ET
+0.820 0.800 0.790 rg
+BT /F1 9.5 Tf 1 0 0 1 42 315.5 Tm (India-focused defensive scenarios include SIM-swap, UPI-related fraud,) Tj ET
+0.820 0.800 0.790 rg
+BT /F1 9.5 Tf 1 0 0 1 42 301.5 Tm (impersonation and malicious applications. The product makes these patterns) Tj ET
+0.820 0.800 0.790 rg
+BT /F1 9.5 Tf 1 0 0 1 42 287.5 Tm (understandable while being explicit that it does not monitor bank transactions,) Tj ET
+0.820 0.800 0.790 rg
+BT /F1 9.5 Tf 1 0 0 1 42 273.5 Tm (telecom records or device internals.) Tj ET
+0.970 0.200 0.270 rg
+BT /F2 8 Tf 1 0 0 1 42 217 Tm (PRIVACY & BOUNDARIES) Tj ET
+0.075 0.070 0.075 rg
+42 117 511 87 re f
+0.240 0.210 0.220 RG 0.7 w 42 117 511 87 re S
+0.820 0.800 0.790 rg
+BT /F1 8.8 Tf 1 0 0 1 55 183.2 Tm (Aadhaar is never requested or persisted. Scans are consent-bound; sensitive) Tj ET
+0.820 0.800 0.790 rg
+BT /F1 8.8 Tf 1 0 0 1 55 170.2 Tm (values are redacted before AWS export and logs. No criminal-source searches,) Tj ET
+0.820 0.800 0.790 rg
+BT /F1 8.8 Tf 1 0 0 1 55 157.2 Tm (dark-web access or takedown automation. Declared, modelled and observed data) Tj ET
+0.820 0.800 0.790 rg
+BT /F1 8.8 Tf 1 0 0 1 55 144.2 Tm (remain distinct.) Tj ET
+0.100 0.045 0.055 rg
+42 52 511 49 re f
+0.430 0.150 0.180 RG 0.7 w 42 52 511 49 re S
+0.970 0.200 0.270 rg
+BT /F2 8 Tf 1 0 0 1 54 84 Tm (AWS INTEGRATIONS VERIFIED  /  30 NOV 2026  /  SYDNEY) Tj ET
+0.950 0.940 0.930 rg
+BT /F1 8 Tf 1 0 0 1 54 68 Tm (S3, CloudWatch Logs and Bedrock work in ap-southeast-2. Public app hosting is) Tj ET
+0.950 0.940 0.930 rg
+BT /F1 8 Tf 1 0 0 1 54 57 Tm (not verified.) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000018 00000 n 
+0000000067 00000 n 
+0000000130 00000 n 
+0000000200 00000 n 
+0000000275 00000 n 
+0000005032 00000 n 
+0000005168 00000 n 
+0000009766 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+9902
+%%EOF

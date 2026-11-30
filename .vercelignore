@@ -1,0 +1,21 @@
+# Never upload local secrets or env files (production env comes from Vercel project settings)
+.env
+.env.*
+**/.env
+**/.env.*
+.vercel
+.aws
+
+# Local / tooling artifacts not needed for the build
+.git
+node_modules
+**/node_modules
+apps/web/dist
+cdk.out
+video
+*.log
+.DS_Store
+.agent
+.claude
+.github
+PHANTOM — Round 1 Submission

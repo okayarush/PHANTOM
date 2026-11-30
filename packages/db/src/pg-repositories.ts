@@ -861,6 +861,20 @@ export function createPgRepositories(pool: pg.Pool): RepositoryBundle {
             metadata: claim.metadata,
             createdAt: claim.createdAt
           })
+          // Claim ids are deterministic; re-emitting a claim replaces it (matches in-memory repo).
+          .onConflictDoUpdate({
+            target: schema.claims.id,
+            set: {
+              claimType: claim.claimType,
+              normalisedValueRef: claim.normalisedValueRef,
+              displayValue: claim.displayValue,
+              evidenceIds: claim.evidenceIds,
+              provenanceClass: claim.provenanceClass,
+              basisClass: claim.basisClass,
+              resolutionStatus: claim.resolutionStatus,
+              metadata: claim.metadata
+            }
+          })
           .returning();
         if (!row) {
           throw new SafeApiError("INTERNAL_ERROR", 500, "Failed to create claim.");
@@ -903,6 +917,23 @@ export function createPgRepositories(pool: pg.Pool): RepositoryBundle {
             basisClass: h.basisClass,
             modelVersion: h.modelVersion,
             createdAt: h.createdAt
+          })
+          // Hypotheses are re-derived each scan with deterministic ids (`hyp_<claimId>`);
+          // user rejections carry forward via fingerprints, so replace like the in-memory repo.
+          .onConflictDoUpdate({
+            target: schema.entityHypotheses.id,
+            set: {
+              entityKind: h.entityKind,
+              displayLabel: h.displayLabel,
+              resolutionTier: h.resolutionTier,
+              confidence: h.confidence,
+              status: h.status,
+              rejectionReason: h.rejectionReason ?? null,
+              evidenceIds: h.evidenceIds,
+              provenanceClass: h.provenanceClass,
+              basisClass: h.basisClass,
+              modelVersion: h.modelVersion
+            }
           })
           .returning();
         if (!row) {
@@ -977,6 +1008,24 @@ export function createPgRepositories(pool: pg.Pool): RepositoryBundle {
             evidenceIds: edge.evidenceIds,
             provenanceClass: edge.provenanceClass,
             basisClass: edge.basisClass
+          })
+          // Edge ids are deterministic; re-emitting an edge replaces it (matches in-memory repo).
+          .onConflictDoUpdate({
+            target: schema.graphEdges.id,
+            set: {
+              fromNodeId: edge.fromNodeId,
+              toNodeId: edge.toNodeId,
+              edgeType: edge.edgeType,
+              validFrom: edge.validFrom ?? null,
+              validTo: edge.validTo ?? null,
+              recordedAt: edge.recordedAt,
+              supersededAt: edge.supersededAt ?? null,
+              temporalPrecision: edge.temporalPrecision,
+              confidence: edge.confidence,
+              evidenceIds: edge.evidenceIds,
+              provenanceClass: edge.provenanceClass,
+              basisClass: edge.basisClass
+            }
           })
           .returning();
         if (!row) {

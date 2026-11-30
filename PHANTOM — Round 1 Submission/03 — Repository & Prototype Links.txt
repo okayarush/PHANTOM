@@ -1,0 +1,11 @@
+PHANTOM — TECHFEST AWS HACKATHON / ROUND 1
+
+GitHub repository
+https://github.com/okayarush/PHANTOM
+Verified through the connected GitHub account. The repository is PRIVATE. Before submission, make it public or grant the organisers access and verify they can open it.
+
+Working prototype
+No verified public prototype URL is available. The project has a local web application, but it is not a publicly accessible prototype.
+
+Before submitting
+If a prototype is deployed, open the exact HTTPS URL in a private browser window and verify the demo flow, then add it here. Do not use a localhost URL as a public prototype link.

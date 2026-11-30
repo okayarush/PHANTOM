@@ -18,6 +18,7 @@ import {
   S3Client
 } from "@aws-sdk/client-s3";
 import { GetCallerIdentityCommand, STSClient } from "@aws-sdk/client-sts";
+import { awsCredentialsProvider } from "@vercel/oidc-aws-credentials-provider";
 import { SafeApiError } from "@phantom/domain";
 import { sanitizeLogValue } from "@phantom/observability";
 import {
@@ -48,7 +49,12 @@ export function getAwsConfig(
   const s3Prefix = rawPrefix.endsWith("/") ? rawPrefix : `${rawPrefix}/`;
 
   return {
-    region: env["AWS_REGION"]?.trim() || env["AWS_DEFAULT_REGION"]?.trim() || "ap-south-1",
+    // PHANTOM_AWS_REGION wins: Vercel reserves AWS_REGION and sets it to the function region.
+    region:
+      env["PHANTOM_AWS_REGION"]?.trim() ||
+      env["AWS_REGION"]?.trim() ||
+      env["AWS_DEFAULT_REGION"]?.trim() ||
+      "ap-south-1",
     s3Bucket: env["PHANTOM_S3_REPORTS_BUCKET"]?.trim() || undefined,
     s3Prefix,
     cloudwatchEnabled: env["PHANTOM_CLOUDWATCH_ENABLED"] === "true",
@@ -60,6 +66,35 @@ export function getAwsConfig(
     bedrockModelId:
       env["PHANTOM_BEDROCK_MODEL_ID"]?.trim() || "amazon.nova-micro-v1:0"
   };
+}
+
+type VercelOidcCredentials = ReturnType<typeof awsCredentialsProvider>;
+let cachedOidcCredentials: { roleArn: string; provider: VercelOidcCredentials } | null = null;
+
+/**
+ * SDK client config. On Vercel with AWS_ROLE_ARN set, credentials come from
+ * Vercel OIDC federation (short-lived STS credentials, no stored access keys).
+ * Everywhere else the default AWS credential chain is used unchanged.
+ */
+export function getAwsClientConfig(
+  region: string,
+  env: Record<string, string | undefined> = process.env
+): { region: string; credentials?: VercelOidcCredentials } {
+  const roleArn = env["AWS_ROLE_ARN"]?.trim();
+  if (!roleArn || env["VERCEL"] !== "1") {
+    return { region };
+  }
+  if (cachedOidcCredentials?.roleArn !== roleArn) {
+    cachedOidcCredentials = {
+      roleArn,
+      provider: awsCredentialsProvider({
+        roleArn,
+        roleSessionName: "phantom-vercel",
+        clientConfig: { region }
+      })
+    };
+  }
+  return { region, credentials: cachedOidcCredentials.provider };
 }
 
 /**
@@ -98,7 +133,7 @@ export class PhantomS3ReportArchive {
     const cfg = options.config ?? getAwsConfig();
     this.bucket = cfg.s3Bucket;
     this.prefix = cfg.s3Prefix;
-    this.client = options.client ?? new S3Client({ region: cfg.region });
+    this.client = options.client ?? new S3Client(getAwsClientConfig(cfg.region));
   }
 
   public get isConfigured(): boolean {
@@ -259,7 +294,7 @@ export class PhantomCloudWatchTelemetry {
     this.enabled = cfg.cloudwatchEnabled;
     this.logGroup = cfg.cloudwatchLogGroup;
     this.logStream = cfg.cloudwatchLogStream;
-    this.client = options.client ?? new CloudWatchLogsClient({ region: cfg.region });
+    this.client = options.client ?? new CloudWatchLogsClient(getAwsClientConfig(cfg.region));
   }
 
   public get isConfigured(): boolean {
@@ -403,7 +438,7 @@ export class BedrockLlmAdapter implements LlmAdapter {
     const cfg = options.config ?? getAwsConfig();
     this.enabled = cfg.bedrockEnabled;
     this.modelId = cfg.bedrockModelId;
-    this.client = options.client ?? new BedrockRuntimeClient({ region: cfg.region });
+    this.client = options.client ?? new BedrockRuntimeClient(getAwsClientConfig(cfg.region));
   }
 
   public async generateStructuredExplanation(input: {
@@ -521,7 +556,7 @@ export async function getAwsIntegrationStatus(
   }
 
   try {
-    const sts = deps.stsClient ?? new STSClient({ region: cfg.region });
+    const sts = deps.stsClient ?? new STSClient(getAwsClientConfig(cfg.region));
     const ident = (await sts.send(new GetCallerIdentityCommand({}))) as {
       Account?: string;
     };
@@ -539,7 +574,7 @@ export async function getAwsIntegrationStatus(
 
   if (cfg.s3Bucket) {
     try {
-      const s3 = deps.s3Client ?? new S3Client({ region: cfg.region });
+      const s3 = deps.s3Client ?? new S3Client(getAwsClientConfig(cfg.region));
       await s3.send(new HeadBucketCommand({ Bucket: cfg.s3Bucket }));
       status.s3.verified = true;
     } catch (err) {
@@ -550,7 +585,7 @@ export async function getAwsIntegrationStatus(
 
   if (cfg.cloudwatchEnabled) {
     try {
-      const cw = deps.cwClient ?? new CloudWatchLogsClient({ region: cfg.region });
+      const cw = deps.cwClient ?? new CloudWatchLogsClient(getAwsClientConfig(cfg.region));
       await cw.send(
         new DescribeLogGroupsCommand({ logGroupNamePrefix: cfg.cloudwatchLogGroup })
       );

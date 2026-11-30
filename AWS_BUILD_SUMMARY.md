@@ -94,6 +94,42 @@ PORT=4000 npx tsx --env-file=.env scripts/dev-demo-server.ts
 
 `.env` (git-ignored) sets `AWS_PROFILE=phantom`, `AWS_REGION=ap-southeast-2`, `PHANTOM_S3_REPORTS_BUCKET`, `PHANTOM_CLOUDWATCH_*` and `PHANTOM_BEDROCK_*`.
 
+## Production credentials (Vercel → AWS via OIDC, no access keys)
+
+Vercel Production assumes an IAM role with short-lived STS credentials through OIDC federation. No long-lived AWS access keys exist for PHANTOM.
+
+| Item | Value |
+|---|---|
+| OIDC provider | `oidc.vercel.com/kletech` (audience `https://vercel.com/kletech`; Vercel project OIDC enabled, team issuer mode) |
+| Role | `phantom-vercel-production` — trust limited to `sub = owner:kletech:project:phantom:environment:production`, 1h max session |
+| Policy | `PhantomVercelProductionAccess` (v2) — [infrastructure/iam/](infrastructure/iam/) |
+| Vercel Production env | `AWS_ROLE_ARN`, `PHANTOM_AWS_REGION=ap-southeast-2` (Vercel reserves `AWS_REGION`) |
+| Code path | `getAwsClientConfig()` uses `@vercel/oidc-aws-credentials-provider` only when `VERCEL=1` and `AWS_ROLE_ARN` are set; local dev keeps the default credential chain |
+
+Permissions granted (everything else implicitly denied):
+- S3 `ListBucket` on `phantom-reports-0f542e5a`; `PutObject` / `GetObject` on `phantom-reports-0f542e5a/phantom-reports/*` (no delete, no bucket config)
+- CloudWatch Logs `CreateLogGroup`, `CreateLogStream`, `PutLogEvents`, `GetLogEvents` on `/phantom/application-events` only; `DescribeLogGroups` on `*` (no resource-level support) restricted to `ap-southeast-2`
+- Bedrock `InvokeModel` on `foundation-model/amazon.nova-micro-v1:0` in `ap-southeast-2` only
+
+Pre-deployment verification (2026-11-30):
+- IAM Access Analyzer `validate-policy`: no errors or warnings on either policy.
+- IAM policy simulator against the role: all 9 required actions `allowed`; out-of-scope probes (`s3:DeleteObject`, other prefix/bucket, `s3:PutBucketPolicy`, other log group, `logs:DeleteLogGroup`, other Bedrock model, `iam:CreateUser`, `DescribeLogGroups` in `us-east-1`) all denied.
+- Real Vercel OIDC token (Development environment) → `AssumeRoleWithWebIdentity` returns `AccessDenied`: issuer, signature and audience are accepted, and non-Production environments are rejected by the `sub` condition.
+
+## Production deployment (Vercel, 2026-11-30)
+
+- URL: https://phantom-five-rosy.vercel.app (deployment `dpl_DkJcxqaKFinRfPqCSApKmQecrmXd`, function region `bom1`)
+- API function: `api/index.ts` re-exports `api/_phantom-api.mjs`, an esbuild bundle of `apps/api/src/vercel-handler.ts` + `@phantom/*` workspace packages (`npm run build:api`, `scripts/build-vercel-api.mjs`). Workspace packages ship TypeScript source, which the Vercel Node builder cannot load directly.
+- PostgreSQL: bootstrapped with `npm run db:bootstrap` (migrations 0001–0004, synthetic Aarav demo workspace, initial scan).
+
+Verified on production:
+- `/health` 200, `/ready` 200 (`database: ok`), `/dev/demo-session` 200.
+- `/api/v1/me/aws/status?probe=true`: region `ap-southeast-2`, identity / S3 / CloudWatch all `verified: true` via the OIDC role.
+- CloudTrail: `AssumeRoleWithWebIdentity` succeeded for `phantom-vercel-production` with `sub = owner:kletech:project:phantom:environment:production`; a Development-environment token was denied.
+- S3 archive 201 / list 200 / retrieve 200 (AES256); CloudWatch emit 201 / read 200.
+- Main workflow: two consecutive synthetic scans 201 `succeeded`; assessments/latest, identity-map, correlation-intelligence, copilot/answer all 200.
+- Function logs for the deployment: no application errors.
+
 ## Known follow-ups
 - `getAwsIntegrationStatus` does not probe Bedrock, so `bedrock.verified` stays `false` in the status endpoint even though Converse is live-verified by the script.
 - `tsc --noEmit` reports pre-existing errors: `AWS_S3_NOT_CONFIGURED` / `AWS_CLOUDWATCH_NOT_CONFIGURED` are not members of `SafeErrorCode`, plus unrelated errors in `identity-map-copilot.ts`.

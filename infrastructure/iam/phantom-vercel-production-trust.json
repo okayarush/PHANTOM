@@ -1,0 +1,15 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [{
+    "Sid": "VercelProductionOidc",
+    "Effect": "Allow",
+    "Principal": { "Federated": "arn:aws:iam::523248196856:oidc-provider/oidc.vercel.com/kletech" },
+    "Action": "sts:AssumeRoleWithWebIdentity",
+    "Condition": {
+      "StringEquals": {
+        "oidc.vercel.com/kletech:aud": "https://vercel.com/kletech",
+        "oidc.vercel.com/kletech:sub": "owner:kletech:project:phantom:environment:production"
+      }
+    }
+  }]
+}

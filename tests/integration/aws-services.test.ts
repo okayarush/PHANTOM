@@ -8,7 +8,8 @@ import {
   PhantomS3ReportArchive,
   redactForAwsExport,
   type AwsClientLike,
-  extractJsonObject
+  extractJsonObject,
+  getAwsClientConfig
 } from "../../apps/api/src/services/aws-services.js";
 import { createInMemoryRepositories } from "@phantom/db";
 
@@ -175,5 +176,18 @@ describe("Integration: AWS SDK Services & Privacy Redaction (N2, N3, N10)", () =
     expect(extractJsonObject(wrapped)).toEqual({ summary: "ok", claims: [] });
     expect(extractJsonObject('{"summary":"x","claims":[]}')).toEqual({ summary: "x", claims: [] });
     expect(extractJsonObject("no json here")).toBeNull();
+  });
+
+  it("uses the default credential chain unless running on Vercel with AWS_ROLE_ARN", () => {
+    expect(getAwsClientConfig("ap-southeast-2", {})).toEqual({ region: "ap-southeast-2" });
+    expect(
+      getAwsClientConfig("ap-southeast-2", { AWS_ROLE_ARN: "arn:aws:iam::123456789012:role/r" })
+    ).toEqual({ region: "ap-southeast-2" });
+    const onVercel = getAwsClientConfig("ap-southeast-2", {
+      VERCEL: "1",
+      AWS_ROLE_ARN: "arn:aws:iam::123456789012:role/r"
+    });
+    expect(onVercel.region).toBe("ap-southeast-2");
+    expect(typeof onVercel.credentials).toBe("function");
   });
 });
