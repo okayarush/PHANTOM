@@ -3,18 +3,97 @@
 ## Strategy
 PHANTOM integrates **AWS SDK v3** services directly into the existing working application (`apps/api` + `apps/web`) via IAM credentials/roles, keeping local development and offline/synthetic modes fully functional while enforcing **N1–N16** privacy invariants (all PII/Aadhaar/PAN/tokens are redacted via `redactForAwsExport` before any AWS API call).
 
+## Live AWS Environment
+
+| Item | Value |
+|---|---|
+| AWS account | `****6856` (AWS project, new AWS experience, Free plan) |
+| Caller identity | `assumed-role/AccountFullAccessRole` via `aws login` (CLI profile `phantom`) |
+| Region | **`ap-southeast-2`** (Sydney) — see note below |
+| S3 bucket | `phantom-reports-0f542e5a` — private, all 4 Block Public Access settings on, default SSE-S3 (`AES256`), ACLs disabled (`BucketOwnerEnforced`) |
+| S3 key layout | `phantom-reports/<workspaceId>/<assessmentId>-<timestamp>.json` |
+| CloudWatch log group | `/phantom/application-events` (14-day retention), stream `phantom-api` |
+| Bedrock model | `amazon.nova-micro-v1:0` (on-demand, `ap-southeast-2`) |
+
+> **Region note:** The original target was `ap-south-1` (Mumbai). This AWS project is pinned to `ap-southeast-2`; calls to `ap-south-1` are rejected with an explicit deny from the project's service control policy (`AccessDeniedException ... explicit deny in a service control policy`). All resources were therefore provisioned in `ap-southeast-2`. The code is region-agnostic (`AWS_REGION`), so moving to `ap-south-1` later only requires new resources and an env change.
+
 ## Implemented Services vs Live-Verified Status
 
 | AWS Service | SDK Package | Implemented Capabilities | Implementation Status | Live AWS Verification Status |
 |---|---|---|---|---|
-| **Amazon S3** | `@aws-sdk/client-s3` | Archive redacted assessment JSON (`PutObject`, `SSE: AES256`), list workspace-scoped reports (`ListObjectsV2`), retrieve (`GetObject` with cross-workspace `403` guard), UI controls in Profile | **Implemented & unit-tested** (`tests/integration/aws-services.test.ts`) | **Pending IAM credentials** (`CredentialsProviderError` in `scripts/verify-aws-integrations.ts`) |
-| **Amazon CloudWatch Logs** | `@aws-sdk/client-cloudwatch-logs` | Auto-create log group/stream, emit sanitized structured JSON events (`PutLogEvents`), fetch recent events (`GetLogEvents`), UI controls in Profile | **Implemented & unit-tested** (`tests/integration/aws-services.test.ts`) | **Pending IAM credentials** |
-| **Amazon Bedrock** | `@aws-sdk/client-bedrock-runtime` | Optional `BedrockLlmAdapter` (`ConverseCommand`) wired into `DefensiveReasoningService` / Copilot with consent gating & verbatim span grounding | **Implemented & unit-tested** (`tests/integration/aws-services.test.ts`) | **Pending IAM credentials & model access** |
-| **AWS STS** | `@aws-sdk/client-sts` | `GetCallerIdentity` live status probe (`GET /api/v1/me/aws/status?probe=true`) with masked account ID | **Implemented** | **Pending IAM credentials** |
+| **Amazon S3** | `@aws-sdk/client-s3` | Archive redacted assessment JSON (`PutObject`, `SSE: AES256`), list workspace-scoped reports (`ListObjectsV2`), retrieve (`GetObject` with cross-workspace `403` guard), UI controls in Profile | **Implemented & unit-tested** | **LIVE-VERIFIED 2026-11-30** — PutObject, ListObjectsV2, GetObject, DeleteObject, HeadBucket; API archive + retrieve end-to-end |
+| **Amazon CloudWatch Logs** | `@aws-sdk/client-cloudwatch-logs` | Emit sanitized structured JSON events (`PutLogEvents`), fetch recent events (`GetLogEvents`), UI controls in Profile | **Implemented & unit-tested** | **LIVE-VERIFIED 2026-11-30** — PutLogEvents, GetLogEvents, DescribeLogGroups; Aadhaar redaction confirmed in stored events |
+| **Amazon Bedrock** | `@aws-sdk/client-bedrock-runtime` | Optional `BedrockLlmAdapter` (`ConverseCommand`) wired into `DefensiveReasoningService` / Copilot with consent gating & verbatim span grounding | **Implemented & unit-tested** | **LIVE-VERIFIED 2026-11-30** — Converse with `amazon.nova-micro-v1:0` returns schema-valid JSON |
+| **AWS STS** | `@aws-sdk/client-sts` | `GetCallerIdentity` live status probe (`GET /api/v1/me/aws/status?probe=true`) with masked account ID | **Implemented** | **LIVE-VERIFIED 2026-11-30** |
 
-## Verification Evidence (2026-11-30)
-- `npm test`: **10 test files passed, 73 passed, 1 skipped** (`AT-073` live Postgres).
-- `npm --prefix apps/web test`: **2 test files passed, 20/20 passed**.
-- `npm --prefix apps/web run build`: **PASSED** (`tsc --noEmit` + `vite build`).
-- `npm run verify:privacy` & `npm run verify:release`: **PASSED**.
-- `npx tsx scripts/verify-aws-integrations.ts`: Executed and honestly reported `CredentialsProviderError` (no `~/.aws/credentials` or `AWS_*` IAM credentials configured on this host).
+## Live Verification Evidence (2026-11-30)
+
+### 1. `npx tsx --env-file=.env scripts/verify-aws-integrations.ts`
+
+```text
+[verify-aws] Region: ap-southeast-2
+[verify-aws] Status: { identity: { verified: true, accountMasked: "****6856" },
+                       s3: { bucket: "phantom-reports-0f542e5a", verified: true },
+                       cloudwatch: { logGroup: "/phantom/application-events", verified: true } }
+[verify-aws] PASS S3 PutObject: phantom-reports/ws_aws_verify/asm_verify_01-2026-11-30T15-13-06-390Z.json (AES256)
+[verify-aws] PASS S3 ListObjectsV2: 1 object(s)
+[verify-aws] PASS S3 GetObject + redaction verified
+[verify-aws] PASS S3 DeleteObject cleanup
+[verify-aws] PASS CloudWatch PutLogEvents: 2026-11-30T15:13:10.874Z
+[verify-aws] PASS CloudWatch GetLogEvents: 2 event(s)
+[verify-aws] Bedrock Converse (amazon.nova-micro-v1:0): PASS
+[verify-aws] Verification complete.
+```
+
+### 2. End-to-end through the demo backend (`npm run dev:demo`, synthetic "Aarav" workspace)
+
+```text
+$ GET /api/v1/me/aws/status?probe=true                                   HTTP 200
+{"region":"ap-southeast-2","liveProbed":true,
+ "identity":{"verified":true,"accountMasked":"****6856"},
+ "s3":{"configured":true,"bucket":"phantom-reports-0f542e5a","verified":true},
+ "cloudwatch":{"configured":true,"logGroup":"/phantom/application-events","verified":true}, ...}
+
+$ POST /api/v1/me/aws/reports/archive                                    HTTP 201
+{"archived":{"key":"phantom-reports/ws_c342511a14e295dbc1f04c3b/asm_a601bd99279c450b96bb-2026-11-30T15-13-40-788Z.json",
+ "bucket":"phantom-reports-0f542e5a","sizeBytes":279994,"etag":"5de06b006cfeaa0eae15e6b0adf96be8","serverSideEncryption":"AES256"}}
+
+$ GET /api/v1/me/aws/reports                                             HTTP 200   (1 report listed)
+$ GET /api/v1/me/aws/reports/retrieve?key=...                            HTTP 200   (SSE AES256, 228 KB redacted payload)
+
+$ POST /api/v1/me/aws/telemetry/emit                                     HTTP 201
+{"emitted":{"accepted":true,"timestamp":"2026-11-30T15:14:00.053Z"}}
+
+$ GET /api/v1/me/aws/telemetry/logs?limit=3                              HTTP 200
+  hackathon_live_verification · aws.s3_report_archived · aws.verify_script ("aadhaar":"[REDACTED]")
+```
+
+### 3. Independent AWS CLI cross-check
+
+```text
+$ aws s3api head-object --bucket phantom-reports-0f542e5a --key phantom-reports/ws_c342511a14e295dbc1f04c3b/asm_a601bd99279c450b96bb-...json
+{ "Size": 279994, "SSE": "AES256", "LastModified": "2026-11-30T15:13:43+00:00", "ETag": "\"5de06b006cfeaa0eae15e6b0adf96be8\"" }
+
+$ aws logs get-log-events --log-group-name /phantom/application-events --log-stream-name phantom-api --limit 3
+{"service":"phantom-api","eventType":"aws.verify_script",...,"metadata":{"workspaceId":"ws_aws_verify","aadhaar":"[REDACTED]"}}
+{"service":"phantom-api","eventType":"aws.s3_report_archived",...,"sizeBytes":279994}}
+{"service":"phantom-api","eventType":"hackathon_live_verification",...,"note":"End-to-end proof from demo backend"}}
+```
+
+### Test suites
+- `npm test`: **10 test files passed, 74 passed, 1 skipped** (`AT-073` live Postgres).
+- Includes a new regression test for `extractJsonObject` (Bedrock replies wrapped in prose / ```` ```json ```` fences).
+
+## Running locally against live AWS
+
+```bash
+aws login --profile phantom                    # credentials last 12h, renewable for 90 days
+npx tsx --env-file=.env scripts/verify-aws-integrations.ts
+PORT=4000 npx tsx --env-file=.env scripts/dev-demo-server.ts
+```
+
+`.env` (git-ignored) sets `AWS_PROFILE=phantom`, `AWS_REGION=ap-southeast-2`, `PHANTOM_S3_REPORTS_BUCKET`, `PHANTOM_CLOUDWATCH_*` and `PHANTOM_BEDROCK_*`.
+
+## Known follow-ups
+- `getAwsIntegrationStatus` does not probe Bedrock, so `bedrock.verified` stays `false` in the status endpoint even though Converse is live-verified by the script.
+- `tsc --noEmit` reports pre-existing errors: `AWS_S3_NOT_CONFIGURED` / `AWS_CLOUDWATCH_NOT_CONFIGURED` are not members of `SafeErrorCode`, plus unrelated errors in `identity-map-copilot.ts`.

@@ -368,6 +368,29 @@ export class PhantomCloudWatchTelemetry {
   }
 }
 
+/**
+ * Models often wrap JSON in prose or a ```json fence. Accept the raw text,
+ * a fenced block, or the outermost {...} span; the caller still validates
+ * the result against the strict response schema.
+ */
+export function extractJsonObject(rawText: string): unknown {
+  const candidates: string[] = [rawText.trim()];
+  const fenced = /```(?:json)?\s*([\s\S]*?)```/i.exec(rawText);
+  if (fenced?.[1]) candidates.push(fenced[1].trim());
+  const start = rawText.indexOf("{");
+  const end = rawText.lastIndexOf("}");
+  if (start !== -1 && end > start) candidates.push(rawText.slice(start, end + 1));
+
+  for (const candidate of candidates) {
+    try {
+      return JSON.parse(candidate) as unknown;
+    } catch {
+      // try next candidate
+    }
+  }
+  return null;
+}
+
 export class BedrockLlmAdapter implements LlmAdapter {
   public readonly enabled: boolean;
   public readonly modelId: string;
@@ -421,7 +444,8 @@ export class BedrockLlmAdapter implements LlmAdapter {
       const rawText = response.output?.message?.content?.[0]?.text;
       if (!rawText) return null;
 
-      const parsedJson = JSON.parse(rawText) as unknown;
+      const parsedJson = extractJsonObject(rawText);
+      if (parsedJson === null) return null;
       const validated = LlmExplanationResponseSchema.safeParse(parsedJson);
       return validated.success ? validated.data : null;
     } catch {

@@ -7,7 +7,8 @@ import {
   PhantomCloudWatchTelemetry,
   PhantomS3ReportArchive,
   redactForAwsExport,
-  type AwsClientLike
+  type AwsClientLike,
+  extractJsonObject
 } from "../../apps/api/src/services/aws-services.js";
 import { createInMemoryRepositories } from "@phantom/db";
 
@@ -167,5 +168,12 @@ describe("Integration: AWS SDK Services & Privacy Redaction (N2, N3, N10)", () =
     const res = await app.inject({ method: "GET", url: "/api/v1/me/aws/status" });
     expect(res.statusCode).toBe(401);
     await app.close();
+  });
+
+  it("extracts Bedrock JSON wrapped in prose or a ```json fence", () => {
+    const wrapped = 'Sure:\n\n```json\n{"summary":"ok","claims":[]}\n```\n\nDone.';
+    expect(extractJsonObject(wrapped)).toEqual({ summary: "ok", claims: [] });
+    expect(extractJsonObject('{"summary":"x","claims":[]}')).toEqual({ summary: "x", claims: [] });
+    expect(extractJsonObject("no json here")).toBeNull();
   });
 });
